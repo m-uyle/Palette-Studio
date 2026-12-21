@@ -58,7 +58,6 @@ export {
   findClosestPantone,
   preloadPantoneCatalog,
 } from "./lib/pantone/pantone.js";
-export { generateAse } from "./lib/tokens/export/ase.js";
 export { generateExportCode } from "./lib/tokens/export/export-orchestrator.js";
 export {
   GRADIENT_SPACES,

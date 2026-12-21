@@ -95,7 +95,7 @@ export function generateSwiftUI(tokens = [], targetGamut = "p3", options = {}) {
   const safeTokens = Array.isArray(tokens) ? tokens : [];
   const { includeLight = true, includeDark = true } = options || {};
   const lines = [
-    "// Palette Studio - SwiftUI Color Tokens",
+    "// SwiftUI Color Tokens",
     "import SwiftUI",
     "",
     "extension Color {",
@@ -157,8 +157,8 @@ export function generateCompose(tokens = [], targetGamut = "p3", options = {}) {
   const safeTokens = Array.isArray(tokens) ? tokens : [];
   const { includeLight = true, includeDark = true } = options || {};
   const lines = [
-    "// Palette Studio - Jetpack Compose Color.kt",
-    "package com.palettestudio.theme",
+    "// Jetpack Compose Color.kt",
+    "package com.design.theme",
     "",
     "import androidx.compose.ui.graphics.Color",
     "",
@@ -218,7 +218,7 @@ export function generateFlutter(tokens = [], targetGamut = "p3", options = {}) {
   const safeTokens = Array.isArray(tokens) ? tokens : [];
   const { includeLight = true, includeDark = true } = options || {};
   const lines = [
-    "// Palette Studio - Flutter Color Tokens",
+    "// Flutter Color Tokens",
     "import 'package:flutter/material.dart';",
     "",
     "abstract final class AppColors {",

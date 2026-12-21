@@ -42,13 +42,6 @@ export const EXPORT_TABS = freezeDeep([
   { id: "datavis", label: "Data Scales" },
 ]);
 
-/** @type {readonly ExportTheme[]} */
-export const EXPORT_THEMES = freezeDeep([
-  { key: "light", label: "Light Theme" },
-  { key: "dark", label: "Dark Theme" },
-  { key: "alpha", label: "Alpha Scales" },
-]);
-
 /** @type {readonly ExportSubtabGroup[]} */
 export const EXPORT_SUBTAB_GROUPS = freezeDeep([
   {
@@ -157,18 +150,6 @@ export const EXPORT_SUBTAB_GROUPS = freezeDeep([
         ext: "css",
         mime: "text/css",
       },
-      {
-        value: "ase",
-        label: "Adobe (.ase)",
-        ext: "ase",
-        mime: "application/octet-stream",
-      },
-      {
-        value: "gpl",
-        label: "GIMP / Aseprite (.gpl)",
-        ext: "gpl",
-        mime: "text/plain",
-      },
     ],
   },
   {
@@ -185,7 +166,6 @@ export const EXPORT_SUBTAB_GROUPS = freezeDeep([
 ]);
 
 export const EXPORT_FILE_BASENAME = "palette-studio-tokens";
-export const BRANDBOOK_FILE_NAME = "palette-studio-brandbook.html";
 export const DEFAULT_EXPORT_META = Object.freeze({
   ext: "txt",
   mime: "text/plain",
@@ -194,10 +174,7 @@ export const DEFAULT_EXPORT_META = Object.freeze({
 const defaultFormats = {};
 const legacyTabMap = { tailwind: { category: "web", subfmt: "tailwind-v4" } };
 const effectiveTabMap = {};
-const themeSupported = [];
-const extensionMap = {
-  brandbook: { ext: "html", mime: "text/html" },
-};
+const extensionMap = {};
 const datavisMetaMap = {};
 
 for (const group of EXPORT_SUBTAB_GROUPS) {
@@ -219,15 +196,11 @@ for (const group of EXPORT_SUBTAB_GROUPS) {
     if (opt.effectiveTab) {
       effectiveTabMap[opt.value] = opt.effectiveTab;
     }
-    if (opt.supportsThemes) {
-      themeSupported.push(opt.value);
-    }
   }
 }
 
 export const DEFAULT_CATEGORY_FORMATS = freezeDeep(defaultFormats);
 export const LEGACY_TAB_MAP = freezeDeep(legacyTabMap);
 export const EFFECTIVE_TAB_MAP = freezeDeep(effectiveTabMap);
-export const THEME_SUPPORTED_FORMATS = new Set(themeSupported);
 export const EXTENSION_MAP = freezeDeep(extensionMap);
 export const DATAVIS_FMT_META_MAP = freezeDeep(datavisMetaMap);

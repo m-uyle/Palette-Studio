@@ -1,5 +1,3 @@
-import { calculatePrintCMYK } from "../../cmyk/cmyk.js";
-import { generateAlphaScale } from "../../color/alpha-scale.js";
 import {
   formatOklch,
   oklchToDisplayP3,
@@ -8,12 +6,14 @@ import {
 } from "../../color/conversions.js";
 import { generateAccessibleTones } from "../../tonal/contrast-finder.js";
 import { individualShades } from "../../tonal/tonal-scale.js";
-import { generateBrandbookHtml } from "./brandbook.js";
+import {
+  buildSemanticColors,
+  resolveSemanticModes,
+} from "../semantic-generator.js";
 import { generateCssVariables } from "./css.js";
 import { generateDataVisExport } from "./datavis.js";
 import { generateDtcgTokens } from "./dtcg.js";
 import { generateFigmaVariablesJson } from "./figma.js";
-import { generateGplPalette } from "./gpl.js";
 import { generatePairedGradientsCss } from "./gradients.js";
 import { generateCompose, generateFlutter, generateSwiftUI } from "./mobile.js";
 import { generateScssVariables } from "./scss.js";
@@ -36,13 +36,15 @@ export function generateExportCode(tab, options = {}) {
   const settings = safeOpts.settings || {};
   const targetGamut = settings.gamutTarget || "p3";
   const tailwindVersion = safeOpts.tailwindVersion || "v4";
-  const includeLight = safeOpts.includeLight !== false;
-  const includeDark = safeOpts.includeDark !== false;
+  const includeSemantic = safeOpts.includeSemantic !== false;
+  const colorFormat = safeOpts.colorFormat || "oklch";
+  const includeHex = colorFormat === "hex";
+  const includeOklch = colorFormat === "oklch";
+  const includeP3 = colorFormat === "p3";
 
-  const includeAlpha =
-    safeOpts.includeAlpha === undefined
-      ? settings.alphaScaleEnabled !== false
-      : Boolean(safeOpts.includeAlpha);
+  const colorOptions = Array.isArray(safeOpts.colorOptions)
+    ? safeOpts.colorOptions
+    : [];
 
   const tokens = colors.map((rgb, i) => {
     const name = colorNames[i] || `Color ${i + 1}`;
@@ -51,46 +53,89 @@ export function generateExportCode(tab, options = {}) {
       Array.isArray(rgb?._p3) && rgb._p3.length >= 3
         ? rgb._p3
         : oklchToDisplayP3(oklch);
+    const opts = colorOptions[i] || {};
+    const includeScale = opts.includeScale !== false;
+    const includeAccessible = opts.includeAccessible !== false;
     return {
       name,
       role: name,
       rgb,
-      p3,
+      p3: includeP3 ? p3 : null,
       hex: rgbToHex(rgb),
-      oklchCss: formatOklch(rgb, "css"),
-      shades: individualShades(rgb, targetGamut, {
-        mode:
-          settings.tonalCurveMode ||
-          (settings.unifiedTonalCurve ? "unified" : "adaptive"),
-        format: settings.tonalScaleFormat || "50-950",
-        customCurve: settings.customTonalCurve,
-      }),
-      alphaShades: includeAlpha ? generateAlphaScale(rgb) : [],
-      accessible: generateAccessibleTones(rgb, targetGamut),
-      cmykData: calculatePrintCMYK(rgb, oklch),
+      oklchCss: includeOklch ? formatOklch(rgb, "css") : "",
+      shades: includeScale
+        ? individualShades(rgb, targetGamut, {
+            mode:
+              settings.tonalCurveMode ||
+              (settings.unifiedTonalCurve ? "unified" : "adaptive"),
+            format: settings.tonalScaleFormat || "50-950",
+            customCurve: settings.customTonalCurve,
+          })
+        : [],
+      alphaShades: [],
+      accessible: includeAccessible
+        ? generateAccessibleTones(rgb, targetGamut)
+        : null,
+      cmykData: null,
     };
   });
+
+  const isDigital = settings.contextOfUse === "digital" && includeSemantic;
+  const semanticModes = isDigital ? resolveSemanticModes(settings) : null;
+  const semanticItems =
+    isDigital && colors.length > 0
+      ? buildSemanticColors(colors[0], {
+          targetGamut,
+          chromaMode: semanticModes.chromaMode,
+          lightnessMode: semanticModes.lightnessMode,
+          isUnified:
+            settings.tonalCurveMode === "unified" ||
+            Boolean(settings.unifiedTonalCurve),
+          overrides: safeOpts.semanticColors || {},
+        }).map((item) => ({
+          ...item,
+          p3: includeP3 ? item.p3 : null,
+          oklchCss: includeOklch ? formatOklch(item.rgb, "css") : "",
+          alphaShades: [],
+        }))
+      : [];
+
+  const semanticAsTokens = semanticItems.map((item) => ({
+    name: `semantic-${item.key}`,
+    role: `semantic-${item.key}`,
+    rgb: item.rgb,
+    p3: item.p3,
+    hex: item.hex,
+    oklchCss: item.oklchCss,
+    shades: item.shades,
+    alphaShades: [],
+    accessible: item.accessible,
+    cmykData: item.cmykData,
+  }));
+  const allTokens = [...tokens, ...semanticAsTokens];
+  const noThemeOpts = { includeLight: false, includeDark: false };
 
   switch (tab) {
     case "tailwind":
     case "tw":
-      return generateTailwindConfig(tokens, tailwindVersion, targetGamut, {
-        includeLight,
-        includeDark,
-      });
+      return generateTailwindConfig(
+        allTokens,
+        tailwindVersion,
+        targetGamut,
+        noThemeOpts
+      );
 
     case "figma":
-      return generateFigmaVariablesJson(tokens, targetGamut, {
-        includeLight,
-        includeDark,
-      });
+      return generateFigmaVariablesJson(allTokens, targetGamut, noThemeOpts);
 
     case "dtcg":
     case "tokens":
-      return generateDtcgTokens(tokens, [], targetGamut, {
-        includeLight,
-        includeDark,
-      });
+      return generateDtcgTokens(
+        tokens,
+        semanticItems,
+        targetGamut,
+        noThemeOpts
+      );
 
     case "svg": {
       if (colors.length === 0) {
@@ -127,40 +172,19 @@ export function generateExportCode(tab, options = {}) {
     }
 
     case "scss":
-      return generateScssVariables(tokens, targetGamut, {
-        includeLight,
-        includeDark,
-      });
+      return generateScssVariables(allTokens, targetGamut, noThemeOpts);
 
     case "style-dictionary":
-      return generateStyleDictionary(tokens, targetGamut, {
-        includeLight,
-        includeDark,
-      });
+      return generateStyleDictionary(allTokens, targetGamut, noThemeOpts);
 
     case "swiftui":
-      return generateSwiftUI(tokens, targetGamut, {
-        includeLight,
-        includeDark,
-      });
+      return generateSwiftUI(allTokens, targetGamut, noThemeOpts);
 
     case "compose":
-      return generateCompose(tokens, targetGamut, {
-        includeLight,
-        includeDark,
-      });
+      return generateCompose(allTokens, targetGamut, noThemeOpts);
 
     case "flutter":
-      return generateFlutter(tokens, targetGamut, {
-        includeLight,
-        includeDark,
-      });
-
-    case "gpl":
-      return generateGplPalette(colors, colorNames, tokens);
-
-    case "brandbook":
-      return generateBrandbookHtml(tokens, settings);
+      return generateFlutter(allTokens, targetGamut, noThemeOpts);
 
     case "gradients": {
       return generatePairedGradientsCss(colors, colorNames, {
@@ -168,9 +192,12 @@ export function generateExportCode(tab, options = {}) {
       });
     }
     default:
-      return generateCssVariables(tokens, [], targetGamut, {
-        includeLight,
-        includeDark,
+      return generateCssVariables(tokens, semanticItems, targetGamut, {
+        includeLight: true,
+        includeDark: false,
+        includeHex,
+        includeOklch,
+        includeP3,
       });
   }
 }

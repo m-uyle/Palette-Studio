@@ -4,13 +4,13 @@
  * format subtabs, and theme options (Light / Dark / Alpha).
  */
 
+import { syncFolderTabsEdge } from "../../../shared/ui/folder-tabs/index.js";
 import { setupSlideSwitcher } from "../../../shared/ui/slide-switcher/index.js";
 import {
   DEFAULT_CATEGORY_FORMATS,
   EFFECTIVE_TAB_MAP,
   EXPORT_TABS,
   LEGACY_TAB_MAP,
-  THEME_SUPPORTED_FORMATS,
 } from "./export-config.js";
 
 const syncActiveButtons = (buttons, dataKey, activeValue) => {
@@ -38,21 +38,13 @@ export const initExportTabs = (modalEl, callbacks = {}) => {
   let activeCategory = EXPORT_TABS[0].id;
   const categoryFormat = { ...DEFAULT_CATEGORY_FORMATS };
 
+  const tabsShell = modalEl.querySelector(".folder-tabs-shell");
   const tabsContainer = modalEl.querySelector(".modal-tabs");
   const tabBtns = modalEl.querySelectorAll(".modal-tab");
+  const datavisTabBtn = modalEl.querySelector('.modal-tab[data-tab="datavis"]');
   const subtabGroups = Array.from(
     modalEl.querySelectorAll("[data-subtabs-for]")
   );
-  const themeSelection = modalEl.querySelector("#export-theme-selection");
-  const themeCheckboxes = new Map();
-  for (const input of modalEl.querySelectorAll("input[data-theme]")) {
-    themeCheckboxes.set(input.dataset.theme, input);
-  }
-
-  const abortController = new AbortController();
-  const { signal } = abortController;
-
-  const isThemeEnabled = (key) => themeCheckboxes.get(key)?.checked ?? true;
 
   const resolveRawFormat = () =>
     categoryFormat[activeCategory] ?? activeCategory;
@@ -69,12 +61,6 @@ export const initExportTabs = (modalEl, callbacks = {}) => {
         group.dataset.subtabsFor !== activeCategory
       );
     }
-    if (themeSelection) {
-      themeSelection.classList.toggle(
-        "is-hidden",
-        !THEME_SUPPORTED_FORMATS.has(resolveRawFormat())
-      );
-    }
   };
 
   const notifyChange = () => {
@@ -84,6 +70,15 @@ export const initExportTabs = (modalEl, callbacks = {}) => {
     }
   };
 
+  const syncTabEdge = () => {
+    syncFolderTabsEdge(
+      tabsShell,
+      tabBtns,
+      activeCategory,
+      (btn) => btn.dataset.tab
+    );
+  };
+
   const mainTabsCtrl = tabsContainer
     ? setupSlideSwitcher(tabsContainer, {
         defaultValue: activeCategory,
@@ -91,6 +86,7 @@ export const initExportTabs = (modalEl, callbacks = {}) => {
         onChange: (cat) => {
           activeCategory = cat;
           syncActiveButtons(tabBtns, "tab", activeCategory);
+          syncTabEdge();
           notifyChange();
         },
       })
@@ -113,17 +109,8 @@ export const initExportTabs = (modalEl, callbacks = {}) => {
   }
 
   syncActiveButtons(tabBtns, "tab", activeCategory);
+  syncTabEdge();
   syncSubtabsVisibility();
-
-  themeSelection?.addEventListener(
-    "change",
-    (e) => {
-      if (e.target instanceof HTMLInputElement && e.target.dataset.theme) {
-        notifyChange();
-      }
-    },
-    { signal }
-  );
 
   return {
     getActiveTab: resolveEffectiveTab,
@@ -149,18 +136,26 @@ export const initExportTabs = (modalEl, callbacks = {}) => {
       }
       mainTabsCtrl?.setValue(activeCategory, false);
       syncActiveButtons(tabBtns, "tab", activeCategory);
+      syncTabEdge();
       syncSubtabsVisibility();
+    },
+    syncContext: (contextOfUse) => {
+      const isDatavis = contextOfUse === "datavis";
+      datavisTabBtn?.classList.toggle("is-hidden", !isDatavis);
+      if (!isDatavis && activeCategory === "datavis") {
+        activeCategory = EXPORT_TABS[0].id;
+        mainTabsCtrl?.setValue(activeCategory, false);
+        syncActiveButtons(tabBtns, "tab", activeCategory);
+        syncSubtabsVisibility();
+      }
+      syncTabEdge();
     },
     getOptions: () => ({
       rawFormat: resolveRawFormat(),
       datavisFormat: categoryFormat.datavis,
       tailwindVersion: categoryFormat.web === "tailwind-v3" ? "v3" : "v4",
-      includeLight: isThemeEnabled("light"),
-      includeDark: isThemeEnabled("dark"),
-      includeAlpha: isThemeEnabled("alpha"),
     }),
     destroy() {
-      abortController.abort();
       mainTabsCtrl?.destroy();
       for (const entry of subtabControllers.values()) {
         entry.ctrl.destroy();

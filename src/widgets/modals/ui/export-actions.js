@@ -3,14 +3,12 @@
  * Handles clipboard copying and file downloads (including binary Adobe Swatch Exchange .ase).
  */
 
-import { generateAse } from "../../../entities/palette/index.js";
 import {
   clipboardService,
   fileService,
 } from "../../../shared/platform/index.js";
 import { showToast } from "../../../shared/ui/toast/index.js";
 import {
-  BRANDBOOK_FILE_NAME,
   DATAVIS_FMT_META_MAP,
   DEFAULT_EXPORT_META,
   EXPORT_FILE_BASENAME,
@@ -55,50 +53,6 @@ export const copyExportSeed = async (rawSeed) => {
   return true;
 };
 
-/**
- * Triggers printing for the sandboxed Brandbook preview iframe.
- * @param {HTMLIFrameElement|null} frame - Preview iframe element.
- * @returns {boolean} Whether printing was initiated.
- */
-export const printBrandbookFrame = (frame) => {
-  if (!frame?.contentWindow) {
-    return false;
-  }
-  try {
-    frame.contentWindow.focus();
-    frame.contentWindow.print();
-    return true;
-  } catch {
-    showToast("Unable to print Brandbook preview in this browser", "error");
-    return false;
-  }
-};
-
-const exportAseFile = (colors, colorNames) => {
-  if (!Array.isArray(colors) || colors.length === 0) {
-    showToast("Palette is empty — nothing to export as ASE", "warning");
-    return false;
-  }
-
-  let buffer;
-  try {
-    buffer = generateAse(colors, colorNames);
-  } catch {
-    showToast("Failed to generate ASE file", "error");
-    return false;
-  }
-
-  const { ext, mime } = EXTENSION_MAP.ase;
-  const fileName = `${EXPORT_FILE_BASENAME}.${ext}`;
-  const ok = fileService.downloadFile(fileName, buffer, mime);
-  if (!ok) {
-    showToast("Failed to download ASE file", "error");
-    return false;
-  }
-  showToast(`Downloaded ${fileName} (Binary ASE format)`);
-  return true;
-};
-
 const resolveExportMeta = (tab, format, datavisFormat) => {
   if (tab === "datavis") {
     return DATAVIS_FMT_META_MAP[datavisFormat] ?? DEFAULT_EXPORT_META;
@@ -121,24 +75,15 @@ export const downloadExportFile = ({
   tab,
   format,
   code,
-  colors = [],
-  colorNames = [],
   datavisFormat = "d3",
 }) => {
-  if (tab === "ase") {
-    return exportAseFile(colors, colorNames);
-  }
-
   if (!code) {
     showToast("Nothing to download — export content is empty", "warning");
     return false;
   }
 
   const { ext, mime } = resolveExportMeta(tab, format, datavisFormat);
-  const fileName =
-    tab === "brandbook"
-      ? BRANDBOOK_FILE_NAME
-      : `${EXPORT_FILE_BASENAME}.${ext}`;
+  const fileName = `${EXPORT_FILE_BASENAME}.${ext}`;
   const ok = fileService.downloadFile(fileName, code, mime);
   if (!ok) {
     showToast(`Failed to download ${fileName}`, "error");

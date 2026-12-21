@@ -275,7 +275,7 @@ export function generatePairedGradientsCss(
   const body = `:root {\n${lines.join("\n")}\n}`;
   if (options.includeHeader) {
     const label = SPACE_LABELS[space] || "OKLCH";
-    return `/* Palette Studio - Paired ${label} Gradients */\n${body}`;
+    return `/* Paired ${label} Gradients */\n${body}`;
   }
   return body;
 }

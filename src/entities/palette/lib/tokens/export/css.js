@@ -1,10 +1,22 @@
-import { formatOklch, rgbToHex } from "../../color/conversions.js";
+import {
+  formatOklch,
+  oklchToDisplayP3,
+  rgbToHex,
+  rgbToOklch,
+} from "../../color/conversions.js";
 import { resolveThemeTokens } from "../mapping/theme-mapping.js";
 import { normalizeExportInputs } from "./shared.js";
 import { toTokenSlug } from "./slug.js";
 
-const formatCssP3 = (rgb, fallbackHex) => {
-  const p3 = rgb?._p3;
+const formatCssP3 = (rgbOrP3, fallbackHex) => {
+  let p3 = null;
+  if (Array.isArray(rgbOrP3?._p3)) {
+    p3 = rgbOrP3._p3;
+  } else if (Array.isArray(rgbOrP3) && rgbOrP3.length >= 3) {
+    p3 = rgbOrP3;
+  } else if (rgbOrP3) {
+    p3 = oklchToDisplayP3(rgbToOklch(rgbOrP3));
+  }
   if (
     Array.isArray(p3) &&
     p3.length >= 3 &&
@@ -17,7 +29,34 @@ const formatCssP3 = (rgb, fallbackHex) => {
   return fallbackHex;
 };
 
-const formatAccessibleVars = (prefix, accessible) => {
+const formatCssColorVars = (varName, rgb, p3Override, formatFlags = {}) => {
+  const {
+    includeHex = true,
+    includeP3 = false,
+    includeOklch = true,
+  } = formatFlags;
+  if (!rgb) {
+    return "";
+  }
+  const hex = rgbToHex(rgb);
+  const singleMode =
+    Number(includeHex) + Number(includeP3) + Number(includeOklch) === 1;
+  let out = "";
+  if (includeHex) {
+    out += `  ${varName}: ${hex};\n`;
+  }
+  if (includeP3) {
+    const p3Name = singleMode ? varName : `${varName}-p3`;
+    out += `  ${p3Name}: ${formatCssP3(p3Override || rgb, hex)};\n`;
+  }
+  if (includeOklch) {
+    const oklchName = singleMode ? varName : `${varName}-oklch`;
+    out += `  ${oklchName}: ${formatOklch(rgb, "css")};\n`;
+  }
+  return out;
+};
+
+const formatAccessibleVars = (prefix, accessible, formatFlags) => {
   if (!accessible) {
     return "";
   }
@@ -29,76 +68,75 @@ const formatAccessibleVars = (prefix, accessible) => {
   let out = "";
   for (const [suffix, rgb] of pairs) {
     if (rgb) {
-      out += `  ${prefix}-${suffix}: ${rgbToHex(rgb)};\n`;
+      out += formatCssColorVars(`${prefix}-${suffix}`, rgb, null, formatFlags);
     }
   }
   return out;
 };
 
-const formatLightTokenCss = (item, i, targetGamut) => {
+const resolveColorVarPrefix = (slug) =>
+  slug.startsWith("color-") ? `--${slug}` : `--color-${slug}`;
+
+const formatLightTokenCss = (item, i, formatFlags = {}) => {
   const slug = toTokenSlug(item.name || item.role, i);
-  const hex = item.hex || (item.rgb ? rgbToHex(item.rgb) : "#000000");
-  let out = `  --color-${slug}: ${hex};\n`;
-  out += `  --color-${slug}-p3: ${formatCssP3(item.p3, hex)};\n`;
-  if (item.oklchCss) {
-    out += `  --color-${slug}-oklch: ${item.oklchCss};\n`;
-  }
-  if (item.cmykData?.css) {
-    out += `  --color-${slug}-cmyk: ${item.cmykData.css};\n`;
-  }
-  out += formatAccessibleVars(`--color-${slug}`, item.accessible);
+  const varPrefix = resolveColorVarPrefix(slug);
+  let out = item.rgb
+    ? formatCssColorVars(varPrefix, item.rgb, item.p3, formatFlags)
+    : "";
+  out += formatAccessibleVars(varPrefix, item.accessible, formatFlags);
   for (const s of item.shades || []) {
     if (s?.step && s.rgb) {
-      out += `  --color-${slug}-${s.step}: ${rgbToHex(s.rgb)};\n`;
+      out += formatCssColorVars(
+        `${varPrefix}-${s.step}`,
+        s.rgb,
+        null,
+        formatFlags
+      );
     }
-  }
-  for (const a of item.alphaShades || []) {
-    out += `  --color-${slug}-alpha-${a.step}: ${a.oklchCss};\n`;
-  }
-  const resolved = resolveThemeTokens(item, "light", targetGamut);
-  if (resolved?.light) {
-    out += `  --surface-${slug}-base: ${resolved.light.surfaceBaseHex};\n`;
-    out += `  --surface-${slug}-card: ${resolved.light.surfaceCardHex};\n`;
-    out += `  --text-${slug}-primary: ${resolved.light.textPrimaryHex};\n`;
-    out += `  --text-${slug}-muted: ${resolved.light.textMutedHex};\n`;
-    out += `  --interactive-${slug}: ${resolved.light.interactiveHex};\n`;
   }
   return `${out}\n`;
 };
 
-const formatLightSemanticCss = (item, targetGamut) => {
+const formatLightSemanticCss = (item, formatFlags = {}) => {
   const name = toTokenSlug(item.key || "feedback");
-  let out = `  --color-semantic-${name}: ${item.hex};\n`;
-  out += `  --color-semantic-${name}-p3: ${formatCssP3(item.p3, item.hex)};\n`;
-  if (item.oklchCss) {
-    out += `  --color-semantic-${name}-oklch: ${item.oklchCss};\n`;
-  }
-  out += formatAccessibleVars(`--color-semantic-${name}`, item.accessible);
+  let out = item.rgb
+    ? formatCssColorVars(
+        `--color-semantic-${name}`,
+        item.rgb,
+        item.p3,
+        formatFlags
+      )
+    : "";
+  out += formatAccessibleVars(
+    `--color-semantic-${name}`,
+    item.accessible,
+    formatFlags
+  );
   for (const t of item.shades || []) {
     if (t?.step && t.rgb) {
-      out += `  --color-semantic-${name}-${t.step}: ${rgbToHex(t.rgb)};\n`;
+      out += formatCssColorVars(
+        `--color-semantic-${name}-${t.step}`,
+        t.rgb,
+        null,
+        formatFlags
+      );
     }
-  }
-  const resolved = resolveThemeTokens(item, "light", targetGamut);
-  if (resolved?.light) {
-    out += `  --semantic-${name}-surface: ${resolved.light.surfaceBaseHex};\n`;
-    out += `  --semantic-${name}-text: ${resolved.light.textPrimaryHex};\n`;
   }
   return `${out}\n`;
 };
 
-const formatLightBlock = (safeTokens, safeSemantics, targetGamut) => {
-  let out = "/* Light Theme Tokens */\n:root {\n";
+const formatLightBlock = (safeTokens, safeSemantics, formatFlags) => {
+  let out = ":root {\n";
   for (const [i, item] of safeTokens.entries()) {
     if (item) {
-      out += formatLightTokenCss(item, i, targetGamut);
+      out += formatLightTokenCss(item, i, formatFlags);
     }
   }
   if (safeSemantics.length) {
-    out += "  /* Semantic Feedback Tokens (Light) */\n";
+    out += "  /* Semantic Colors */\n";
     for (const item of safeSemantics) {
       if (item) {
-        out += formatLightSemanticCss(item, targetGamut);
+        out += formatLightSemanticCss(item, formatFlags);
       }
     }
   }
@@ -184,9 +222,9 @@ export function generateCssVariables(
   );
   const safeSemantics = Array.isArray(semanticItems) ? semanticItems : [];
 
-  let out = "/* Palette Studio - Design System Tokens */\n\n";
+  let out = "";
   if (includeLight) {
-    out += formatLightBlock(safeTokens, safeSemantics, targetGamut);
+    out += formatLightBlock(safeTokens, safeSemantics, options);
   }
   if (includeDark) {
     if (includeLight) {

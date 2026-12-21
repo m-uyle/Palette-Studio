@@ -55,7 +55,7 @@ export function generateScssVariables(
     options
   );
 
-  const lines = ["// Palette Studio - SCSS Design Tokens", ""];
+  const lines = ["// SCSS Design Tokens", ""];
   const mapEntries = [];
 
   for (const [i, item] of safeTokens.entries()) {

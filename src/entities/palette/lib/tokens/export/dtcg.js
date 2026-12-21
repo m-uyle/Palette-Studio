@@ -65,10 +65,10 @@ const appendDtcgToken = (
   const oklch =
     item.oklchCss || (item.rgb ? formatOklch(item.rgb, "css") : hex);
 
-  const extensions = { "com.palettestudio.meta": { p3, oklch } };
+  const extensions = { "com.tokens.meta": { p3, oklch } };
   const themeExt = buildDtcgThemeExt(resolved, includeLight, includeDark);
   if (themeExt) {
-    extensions["com.palettestudio.theme"] = themeExt;
+    extensions["com.tokens.theme"] = themeExt;
   }
 
   // W3C DTCG §6.1: token leaf contains only $-prefixed properties (no child objects)
@@ -132,7 +132,7 @@ export function generateDtcgTokens(
     root.semantic[key] = {
       $value: item.hex,
       $type: "color",
-      $extensions: { "com.palettestudio.meta": { oklch: item.oklchCss } },
+      $extensions: { "com.tokens.meta": { oklch: item.oklchCss } },
     };
     const shades = buildDtcgShadeScale(item.shades);
     if (Object.keys(shades).length > 0) {

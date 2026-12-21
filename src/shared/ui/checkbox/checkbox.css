@@ -1,0 +1,91 @@
+.ui-checkbox {
+  position: relative;
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-start;
+  min-inline-size: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--lh-none);
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-checkbox-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ui-checkbox-box {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+  color: var(--text-inverted);
+  background: var(--surface-tertiary);
+  border: 0;
+  border-radius: var(--radius-pill);
+  transition: var(--tr-tactile);
+}
+
+.ui-checkbox-box svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.ui-checkbox-input:checked + .ui-checkbox-box {
+  background: var(--text-main);
+}
+
+.ui-checkbox-input:checked + .ui-checkbox-box svg {
+  opacity: 1;
+}
+
+.ui-checkbox-input:focus-visible + .ui-checkbox-box {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.ui-checkbox-input:disabled + .ui-checkbox-box {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.ui-checkbox:hover
+  .ui-checkbox-input:not(:disabled, :checked)
+  + .ui-checkbox-box {
+  background: var(--hover-state);
+}
+
+.ui-checkbox:active .ui-checkbox-input:not(:disabled) + .ui-checkbox-box {
+  transform: scale(var(--scale-press-sm));
+  transition: var(--tr-tactile-press);
+}
+
+.ui-checkbox:has(.ui-checkbox-input:disabled) {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.ui-checkbox-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

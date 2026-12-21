@@ -15,6 +15,7 @@
 /* Shared UI Primitives */
 @import "../../shared/ui/motion/motion.css" layer(shared);
 @import "../../shared/ui/buttons/buttons.css" layer(shared);
+@import "../../shared/ui/checkbox/checkbox.css" layer(shared);
 @import "../../shared/ui/active-pill/active-pill.css" layer(shared);
 @import "../../shared/ui/dialog/dialog.css" layer(shared);
 @import "../../shared/ui/dialog/confirm-dialog.css" layer(shared);
