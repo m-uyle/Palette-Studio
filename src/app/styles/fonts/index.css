@@ -1,4 +1,3 @@
-/* Allo Font Module — @font-face declarations, typography tokens & user configuration */
-@import "./allo-face.css";
+/* Allo Font Module — typography tokens & user configuration (@font-face lives in index.html) */
 @import "./typography.css";
 @import "./allo-config.css";

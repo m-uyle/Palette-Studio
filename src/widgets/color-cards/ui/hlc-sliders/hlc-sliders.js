@@ -66,7 +66,7 @@ const solveNeckGeometry = (availDx, r, b, maxF) => {
   };
 };
 
-const buildLensPath = (width, pct) => {
+const computeLensGeometry = (width, pct) => {
   const r = LENS_PEAK_RADIUS;
   const b = LENS_BAR_RADIUS;
   const fMax = LENS_FILLET_RADIUS;
@@ -80,53 +80,103 @@ const buildLensPath = (width, pct) => {
   const left = solveNeckGeometry(cx - barMinX, r, b, fMax);
   const right = solveNeckGeometry(barMaxX - cx, r, b, fMax);
 
-  const topBar = cy - b;
-  const botBar = cy + b;
-  const joinL = cx - left.dx;
-  const joinR = cx + right.dx;
-  const txL = cx - left.txOff;
-  const txR = cx + right.txOff;
-  const tyTopL = cy - left.tyOff;
-  const tyBotL = cy + left.tyOff;
-  const tyTopR = cy - right.tyOff;
-  const tyBotR = cy + right.tyOff;
+  return {
+    r,
+    cy,
+    cx,
+    topBar: cy - b,
+    botBar: cy + b,
+    left,
+    right,
+    joinL: cx - left.dx,
+    joinR: cx + right.dx,
+    txL: cx - left.txOff,
+    txR: cx + right.txOff,
+    tyTopL: cy - left.tyOff,
+    tyBotL: cy + left.tyOff,
+    tyTopR: cy - right.tyOff,
+    tyBotR: cy + right.tyOff,
+  };
+};
 
-  const parts = [];
-
-  if (left.active) {
-    if (left.f >= 0.05) {
-      parts.push(
-        `M ${joinL} ${topBar}`,
-        `A ${left.f} ${left.f} 0 0 0 ${txL} ${tyTopL}`
-      );
+const pushTopLensCurve = (parts, g, moveToStart) => {
+  const {
+    r,
+    cy,
+    cx,
+    topBar,
+    left,
+    right,
+    joinL,
+    joinR,
+    txL,
+    txR,
+    tyTopL,
+    tyTopR,
+  } = g;
+  if (moveToStart) {
+    if (left.active) {
+      if (left.f >= 0.05) {
+        parts.push(
+          `M ${joinL} ${topBar}`,
+          `A ${left.f} ${left.f} 0 0 0 ${txL} ${tyTopL}`
+        );
+      } else {
+        parts.push(`M ${txL} ${tyTopL}`);
+      }
     } else {
-      parts.push(`M ${txL} ${tyTopL}`);
+      parts.push(`M ${cx - r} ${cy}`, `A ${r} ${r} 0 0 1 ${txL} ${tyTopL}`);
     }
   } else {
-    parts.push(`M ${cx - r} ${cy}`, `A ${r} ${r} 0 0 1 ${txL} ${tyTopL}`);
+    parts.push(`A ${r} ${r} 0 0 1 ${txL} ${tyTopL}`);
   }
 
-  const peakArcY = cy - r;
   parts.push(
-    `A ${r} ${r} 0 0 1 ${cx} ${peakArcY}`,
+    `A ${r} ${r} 0 0 1 ${cx} ${cy - r}`,
     `A ${r} ${r} 0 0 1 ${txR} ${tyTopR}`
   );
 
   if (right.active) {
     if (right.f >= 0.05) {
-      parts.push(
-        `A ${right.f} ${right.f} 0 0 0 ${joinR} ${topBar}`,
-        `L ${joinR} ${botBar}`,
-        `A ${right.f} ${right.f} 0 0 0 ${txR} ${tyBotR}`
-      );
-    } else {
-      parts.push(`L ${txR} ${tyBotR}`);
+      parts.push(`A ${right.f} ${right.f} 0 0 0 ${joinR} ${topBar}`);
     }
   } else {
-    parts.push(
-      `A ${r} ${r} 0 0 1 ${cx + r} ${cy}`,
-      `A ${r} ${r} 0 0 1 ${txR} ${tyBotR}`
-    );
+    parts.push(`A ${r} ${r} 0 0 1 ${cx + r} ${cy}`);
+  }
+};
+
+const pushBottomLensCurve = (parts, g, moveToStart) => {
+  const {
+    r,
+    cy,
+    cx,
+    botBar,
+    left,
+    right,
+    joinL,
+    joinR,
+    txL,
+    txR,
+    tyBotL,
+    tyBotR,
+  } = g;
+  if (moveToStart) {
+    if (right.active) {
+      if (right.f >= 0.05) {
+        parts.push(
+          `M ${joinR} ${botBar}`,
+          `A ${right.f} ${right.f} 0 0 0 ${txR} ${tyBotR}`
+        );
+      } else {
+        parts.push(`M ${txR} ${tyBotR}`);
+      }
+    } else {
+      parts.push(`M ${cx + r} ${cy}`, `A ${r} ${r} 0 0 1 ${txR} ${tyBotR}`);
+    }
+  } else if (right.active && right.f >= 0.05) {
+    parts.push(`A ${right.f} ${right.f} 0 0 0 ${txR} ${tyBotR}`);
+  } else if (!right.active) {
+    parts.push(`A ${r} ${r} 0 0 1 ${txR} ${tyBotR}`);
   }
 
   parts.push(
@@ -136,18 +186,48 @@ const buildLensPath = (width, pct) => {
 
   if (left.active) {
     if (left.f >= 0.05) {
-      parts.push(
-        `A ${left.f} ${left.f} 0 0 0 ${joinL} ${botBar}`,
-        `L ${joinL} ${topBar}`
-      );
-    } else {
-      parts.push(`L ${txL} ${tyTopL}`);
+      parts.push(`A ${left.f} ${left.f} 0 0 0 ${joinL} ${botBar}`);
     }
   } else {
     parts.push(`A ${r} ${r} 0 0 1 ${cx - r} ${cy}`);
   }
+};
 
+const buildLensPath = (g) => {
+  const {
+    topBar,
+    botBar,
+    left,
+    right,
+    joinL,
+    joinR,
+    txL,
+    tyTopL,
+    txR,
+    tyBotR,
+  } = g;
+  const parts = [];
+  pushTopLensCurve(parts, g, true);
+  if (right.active) {
+    parts.push(right.f >= 0.05 ? `L ${joinR} ${botBar}` : `L ${txR} ${tyBotR}`);
+  }
+  pushBottomLensCurve(parts, g, false);
+  if (left.active) {
+    parts.push(left.f >= 0.05 ? `L ${joinL} ${topBar}` : `L ${txL} ${tyTopL}`);
+  }
   parts.push("Z");
+  return parts.join(" ");
+};
+
+const buildLensStrokePath = (g) => {
+  const parts = [];
+  if (!g.left.active && g.right.active) {
+    pushBottomLensCurve(parts, g, true);
+    pushTopLensCurve(parts, g, false);
+    return parts.join(" ");
+  }
+  pushTopLensCurve(parts, g, true);
+  pushBottomLensCurve(parts, g, g.right.active);
   return parts.join(" ");
 };
 
@@ -216,8 +296,12 @@ const createLensTrack = (sliderEl) => {
   pathEl.setAttribute("class", "slider-lens-body");
   pathEl.setAttribute("fill", `url(#${gradId})`);
 
+  const outlineEl = document.createElementNS(SVG_NS, "path");
+  outlineEl.setAttribute("class", "slider-lens-outline");
+
   shapeGroup.appendChild(barEl);
   shapeGroup.appendChild(pathEl);
+  shapeGroup.appendChild(outlineEl);
   defs.appendChild(shapeGroup);
 
   const inGamutUse = document.createElementNS(SVG_NS, "use");
@@ -269,7 +353,7 @@ const createLensTrack = (sliderEl) => {
 
   const drawFrame = (pct) => {
     const intWidth = Math.max(LENS_PEAK_RADIUS * 2 + 2, Math.round(lastWidth));
-    const path = buildLensPath(intWidth, pct);
+    const geom = computeLensGeometry(intWidth, pct);
     svg.setAttribute("width", String(intWidth));
     svg.setAttribute("viewBox", `0 0 ${intWidth} ${LENS_HEIGHT}`);
     linearGrad.setAttribute("x2", String(intWidth));
@@ -277,7 +361,8 @@ const createLensTrack = (sliderEl) => {
       "width",
       String(Math.max(0, intWidth - LENS_BAR_INSET * 2))
     );
-    pathEl.setAttribute("d", path);
+    pathEl.setAttribute("d", buildLensPath(geom));
+    outlineEl.setAttribute("d", buildLensStrokePath(geom));
     syncGamutLimitOverlay(intWidth);
   };
 

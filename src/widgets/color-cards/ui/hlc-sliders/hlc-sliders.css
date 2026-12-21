@@ -114,6 +114,13 @@
   stroke: none;
 }
 
+.slider-lens-outline {
+  fill: none;
+  stroke: var(--swatch-edge-default);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
 .slider-lens-ootg-group {
   opacity: 0.42;
   filter: grayscale(1);
