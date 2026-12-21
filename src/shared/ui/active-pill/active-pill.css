@@ -1,0 +1,25 @@
+/* Concentric "active" indicator for rounded color tiles and palette bars. */
+
+.active-pill-tag {
+  --pill-h: var(--space-4);
+  --pill-inset: max(
+    var(--space-1),
+    calc(var(--radius-outer, var(--radius-lg)) - var(--pill-h) / 2)
+  );
+
+  position: absolute;
+  inset-block-start: var(--pill-inset);
+  inset-inline-start: var(--pill-inset);
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: var(--pill-h);
+  padding-inline: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-none);
+  color: var(--active-pill-fg, var(--text-main));
+  pointer-events: none;
+  background: var(--active-pill-bg, var(--surface-primary));
+  border-radius: var(--radius-pill);
+}

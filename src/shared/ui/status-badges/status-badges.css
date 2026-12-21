@@ -1,0 +1,70 @@
+:where(.status-badge) {
+  --_badge-bg: var(--surface-secondary);
+  --_badge-fg: var(--text-secondary);
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  block-size: var(--control-h-xs);
+  padding-block: 0;
+  padding-inline: var(--pad-md);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-none);
+  color: var(--_badge-fg);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  background-color: var(--_badge-bg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  transition: var(--tr-tactile);
+}
+
+:where(button.status-badge, a.status-badge, [role="button"].status-badge) {
+  cursor: pointer;
+}
+
+:where(.status-badge):is(:disabled, [aria-disabled="true"]) {
+  cursor: default;
+  /* Keep non-interactive status badges fully legible instead of dimming */
+  opacity: 1;
+}
+
+:where(button.status-badge, a.status-badge, [role="button"].status-badge):not(
+  :disabled,
+  [aria-disabled="true"]
+):hover {
+  background-color: color-mix(in oklab, var(--_badge-bg) 90%, var(--text-main));
+}
+
+:where(button.status-badge, a.status-badge, [role="button"].status-badge):not(
+  :disabled,
+  [aria-disabled="true"]
+):active {
+  transform: scale(var(--scale-press));
+}
+
+:where(.status-badge):not(:disabled, [aria-disabled="true"]):focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+/* purgecss start ignore */
+:where(.status-badge[data-tone="safe"]) {
+  --_badge-bg: var(--color-success-bg);
+  --_badge-fg: var(--color-success);
+}
+
+:where(.status-badge[data-tone="warning"]) {
+  --_badge-bg: var(--color-warning-bg);
+  --_badge-fg: var(--color-warning-text);
+}
+
+:where(.status-badge[data-tone="critical"]) {
+  --_badge-bg: var(--color-danger-bg);
+  --_badge-fg: var(--color-danger);
+}
+/* purgecss end ignore */

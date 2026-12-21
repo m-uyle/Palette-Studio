@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Scroll-Fade Edge Mask — scroll-driven animations with JS attribute fallback
+   ========================================================================== */
+
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* purgecss start ignore */
+[data-scroll-fade] {
+  scroll-padding-block: var(--scroll-fade-top-size, var(--space-6))
+    var(--scroll-fade-bottom-size, var(--space-8));
+  mask:
+    linear-gradient(#000, #000) no-clip subtract,
+    linear-gradient(to bottom, #000, transparent) 0 0 /
+    calc(100% - var(--scrollbar-size, 6px)) var(--fade-top) no-repeat no-clip,
+    linear-gradient(to bottom, transparent, #000) 0 100% /
+    calc(100% - var(--scrollbar-size, 6px)) var(--fade-bottom) no-repeat no-clip;
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-scroll-fade] {
+    animation:
+      scroll-fade-reveal-top linear both,
+      scroll-fade-hide-bottom linear both;
+    animation-timeline: scroll(self block);
+    animation-range:
+      0 var(--scroll-fade-top-size, var(--space-6)),
+      calc(100% - var(--scroll-fade-bottom-size, var(--space-8))) 100%;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  [data-scroll-fade] {
+    transition:
+      --fade-top var(--dur-fast) var(--ease-standard),
+      --fade-bottom var(--dur-fast) var(--ease-standard);
+  }
+
+  [data-scroll-fade][data-fade-top="true"] {
+    --fade-top: var(--scroll-fade-top-size, var(--space-6));
+  }
+
+  [data-scroll-fade][data-fade-bottom="true"] {
+    --fade-bottom: var(--scroll-fade-bottom-size, var(--space-8));
+  }
+}
+
+@keyframes scroll-fade-reveal-top {
+  to {
+    --fade-top: var(--scroll-fade-top-size, var(--space-6));
+  }
+}
+
+@keyframes scroll-fade-hide-bottom {
+  from {
+    --fade-bottom: var(--scroll-fade-bottom-size, var(--space-8));
+  }
+}
+/* purgecss end ignore */

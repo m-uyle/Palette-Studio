@@ -1,0 +1,40 @@
+:where(.ui-icon) {
+  display: block;
+  flex-shrink: 0;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  pointer-events: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* purgecss start ignore */
+.ui-icon--xs {
+  inline-size: var(--icon-size-xs);
+  block-size: var(--icon-size-xs);
+}
+
+.ui-icon--sm {
+  inline-size: var(--icon-size-sm);
+  block-size: var(--icon-size-sm);
+}
+
+.ui-icon--md {
+  inline-size: var(--icon-size-md);
+  block-size: var(--icon-size-md);
+}
+
+.ui-icon--lg {
+  inline-size: var(--icon-size-lg);
+  block-size: var(--icon-size-lg);
+}
+
+.ui-icon--xl {
+  inline-size: var(--icon-size-xl);
+  block-size: var(--icon-size-xl);
+}
+
+/* purgecss end ignore */

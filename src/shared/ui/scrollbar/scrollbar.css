@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Shared Scrollbar Primitive — Telegram-style full-track rounded pill
+   Zero arrows, zero inner padding, subtle filled track + distinct thumb.
+   ========================================================================== */
+
+:root {
+  --scrollbar-size: 6px;
+  --scrollbar-thumb: color-mix(in oklab, var(--text-main) 28%, transparent);
+  --scrollbar-thumb-hover: color-mix(
+    in oklab,
+    var(--text-main) 44%,
+    transparent
+  );
+  --scrollbar-track: color-mix(in oklab, var(--text-main) 8%, transparent);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: var(--text-main);
+    --scrollbar-track: var(--surface-tertiary);
+  }
+}
+
+/* Firefox (renders thin rounded scrollbar without arrows) */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+  }
+}
+
+/* Chromium / Safari / Edge — full-track rounded pill, zero arrows, zero inner padding */
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  margin-block: var(--space-1);
+  background: var(--scrollbar-track);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

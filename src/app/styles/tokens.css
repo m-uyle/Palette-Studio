@@ -1,0 +1,224 @@
+:root {
+  /* Tier 1: Perceptual OKLCH Palette Primitives */
+  --palette-neutral-0: oklch(99.6% 0.002 255deg);
+  --palette-neutral-50: oklch(93.8% 0.006 255deg);
+  --palette-neutral-100: oklch(92.6% 0.006 255deg);
+  --palette-neutral-150: oklch(88.8% 0.008 255deg);
+  --palette-neutral-200: oklch(85.5% 0.008 255deg);
+  --palette-neutral-300: oklch(77% 0.009 255deg);
+  --palette-neutral-350: oklch(68% 0.01 255deg);
+  --palette-neutral-450: oklch(48% 0.01 255deg);
+  --palette-neutral-500: oklch(43% 0.01 255deg);
+  --palette-neutral-650: oklch(34.5% 0.01 255deg);
+  --palette-neutral-700: oklch(31.5% 0.01 255deg);
+  --palette-neutral-750: oklch(28.5% 0.01 255deg);
+  --palette-neutral-800: oklch(25% 0.01 255deg);
+  --palette-neutral-900: oklch(19.5% 0.01 255deg);
+  --palette-neutral-950: oklch(14% 0.006 255deg);
+  --palette-brand-light: oklch(54.6% 0.215 262.88deg);
+  --palette-brand-light-hover: oklch(48.8% 0.217 264.38deg);
+  --palette-brand-light-active: oklch(43% 0.215 264.38deg);
+  --palette-brand-dark: oklch(70.7% 0.165 254.62deg);
+  --palette-brand-dark-hover: oklch(80.9% 0.105 251.81deg);
+  --palette-brand-dark-active: oklch(64% 0.17 254.62deg);
+  --palette-success-light: oklch(45% 0.16 149.21deg);
+  --palette-success-dark: oklch(79.2% 0.209 151.71deg);
+  --palette-warning-light: oklch(55% 0.175 50deg);
+  --palette-warning-dark: oklch(82% 0.175 78deg);
+  --palette-danger-light: oklch(47% 0.195 27.33deg);
+  --palette-danger-light-active: oklch(41% 0.195 27.33deg);
+  --palette-danger-dark: oklch(74% 0.175 22.22deg);
+  --palette-danger-dark-active: oklch(66% 0.185 22.22deg);
+  --palette-duplicate-light: oklch(94% 0.04 25deg / 92%);
+  --palette-duplicate-dark: oklch(26% 0.05 25deg / 92%);
+
+  /* Tier 1: 4px Dense Dashboard Spacing Grid */
+  --space-half: 0.125rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Tier 1: Base Radii (2 sizes + pill) */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-pill: calc(infinity * 1px);
+
+  /* Tier 2: Semantic Theme Colors (in oklab avoids Chromium powerless-hue tint on neutrals) */
+  --bg-ui: light-dark(var(--palette-neutral-50), var(--palette-neutral-950));
+  --surface-primary: light-dark(
+    var(--palette-neutral-0),
+    var(--palette-neutral-900)
+  );
+  --surface-tertiary: light-dark(
+    var(--palette-neutral-100),
+    var(--palette-neutral-800)
+  );
+  --surface-secondary: color-mix(
+    in oklab,
+    var(--surface-primary) 50%,
+    var(--surface-tertiary)
+  );
+  --surface-glass: color-mix(in oklab, var(--surface-primary) 92%, transparent);
+  --hover-state: light-dark(
+    var(--palette-neutral-150),
+    var(--palette-neutral-750)
+  );
+  --hover-subtle: color-mix(in oklab, var(--text-main) 6%, transparent);
+  --surface-active-pill: light-dark(
+    var(--palette-neutral-0),
+    var(--palette-neutral-700)
+  );
+  --active-state: light-dark(
+    var(--palette-neutral-200),
+    var(--palette-neutral-650)
+  );
+  --overlay-backdrop: color-mix(
+    in oklab,
+    var(--palette-neutral-950) 68%,
+    transparent
+  );
+  --scroll-shadow: light-dark(oklch(0% 0 0deg / 14%), oklch(0% 0 0deg / 36%));
+  --shadow-sm: light-dark(
+    0 2px 8px oklch(0% 0 0deg / 18%),
+    0 2px 10px oklch(0% 0 0deg / 42%)
+  );
+  --handle-outline: oklch(0% 0 0deg / 50%);
+  --text-main: light-dark(
+    var(--palette-neutral-900),
+    var(--palette-neutral-50)
+  );
+  --text-secondary: light-dark(
+    var(--palette-neutral-500),
+    var(--palette-neutral-300)
+  );
+  --text-muted: light-dark(
+    var(--palette-neutral-450),
+    var(--palette-neutral-350)
+  );
+  --text-inverted: light-dark(
+    var(--palette-neutral-0),
+    var(--palette-neutral-950)
+  );
+  --divider-subtle: color-mix(in oklab, var(--text-main) 8%, transparent);
+  --border-subtle: transparent;
+  --border-strong: color-mix(in oklab, var(--text-main) 22%, transparent);
+  --color-brand: light-dark(
+    var(--palette-brand-light),
+    var(--palette-brand-dark)
+  );
+  --color-brand-hover: light-dark(
+    var(--palette-brand-light-hover),
+    var(--palette-brand-dark-hover)
+  );
+  --color-brand-active: light-dark(
+    var(--palette-brand-light-active),
+    var(--palette-brand-dark-active)
+  );
+  --ring: light-dark(var(--palette-neutral-700), var(--palette-neutral-300));
+  --ring-width: 2px;
+  --ring-offset: 1px;
+  --opacity-disabled: 0.45;
+  --surface-primary-btn-hover: color-mix(
+    in oklab,
+    var(--text-main) 88%,
+    var(--surface-primary)
+  );
+  --surface-primary-btn-active: color-mix(
+    in oklab,
+    var(--text-main) 78%,
+    var(--surface-primary)
+  );
+  --color-success: light-dark(
+    var(--palette-success-light),
+    var(--palette-success-dark)
+  );
+  --color-success-bg: color-mix(
+    in oklab,
+    var(--color-success) 14%,
+    transparent
+  );
+  --color-warning: light-dark(
+    var(--palette-warning-light),
+    var(--palette-warning-dark)
+  );
+  --color-warning-text: color-mix(
+    in oklab,
+    var(--color-warning) 72%,
+    var(--text-main)
+  );
+  --color-warning-bg: color-mix(
+    in oklab,
+    var(--color-warning) 14%,
+    transparent
+  );
+  --color-danger: light-dark(
+    var(--palette-danger-light),
+    var(--palette-danger-dark)
+  );
+  --color-danger-active: light-dark(
+    var(--palette-danger-light-active),
+    var(--palette-danger-dark-active)
+  );
+  --color-danger-bg: color-mix(in oklab, var(--color-danger) 14%, transparent);
+  --color-duplicate-bg: light-dark(
+    var(--palette-duplicate-light),
+    var(--palette-duplicate-dark)
+  );
+
+  /* Tier 2: Unified Padding Scale (4px grid) */
+  --pad-xs: var(--space-1);
+  --pad-md: var(--space-2);
+  --pad-lg: var(--space-5);
+  --pad-xl: 1.75rem;
+
+  /* Tier 3: Derived & Concentric Radii */
+  --radius-lg: calc(var(--control-h-md) / 2 + var(--pad-md));
+  --radius-concentric-inner: max(
+    0px,
+    calc(
+      var(--radius-outer, var(--radius-md)) -
+      var(--radius-pad, var(--pad-md))
+    )
+  );
+
+  /* Tier 3: Control Metrics & Z-Index */
+  --control-h-xs: 1.25rem;
+  --control-h-sm: 1.5rem;
+  --control-h-md: 1.875rem;
+  --card-strip-h: 1.75rem;
+  --icon-size-xs: 0.625rem;
+  --icon-size-sm: 0.75rem;
+  --icon-size-md: 0.875rem;
+  --icon-size-lg: 1rem;
+  --icon-size-xl: 1.75rem;
+  --icon-size: var(--icon-size-md);
+  --icon-stroke: 2;
+  --rail-width: clamp(18.5rem, 20vw, 21.5rem);
+  --inspector-width: clamp(19.5rem, 24cqi, 23.5rem);
+  --border-panel-width: 2px;
+  --dropdown-min-width: 10rem;
+  --dropdown-max-height: min(26rem, calc(100dvh - 1rem));
+  --z-base: 0;
+  --z-raised: 1;
+  --z-hover: 2;
+  --z-focus: 3;
+  --z-active: 5;
+  --z-card: 10;
+  --z-dock: 40;
+  --z-sticky: 100;
+  --z-dropdown: 500;
+
+  color-scheme: light dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}

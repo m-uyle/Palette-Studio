@@ -1,0 +1,4 @@
+.in-situ-copied {
+  transform: scale(var(--scale-press));
+  transition: var(--tr-transform);
+}

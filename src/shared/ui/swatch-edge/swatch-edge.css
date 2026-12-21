@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Shared UI Primitive: Adaptive Swatch Edge Protection
+   Protects light swatches on light surfaces and dark swatches on dark surfaces
+   from blending into the background, without adding muddy borders to vivid colors.
+   ========================================================================== */
+
+:root {
+  --swatch-edge-default: light-dark(
+    oklch(0% 0 0deg / 10%),
+    oklch(100% 0 0deg / 14%)
+  );
+  --swatch-edge-ring: inset 0 0 0 1px
+    var(--swatch-edge-color, var(--swatch-edge-default));
+}
+
+.swatch-edge-overlay {
+  position: relative;
+  isolation: isolate;
+}
+
+.swatch-edge-overlay::after {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  box-shadow: var(--swatch-edge-ring);
+}

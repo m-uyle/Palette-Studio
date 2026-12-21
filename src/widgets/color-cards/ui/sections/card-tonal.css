@@ -1,0 +1,21 @@
+/* Color Card Adaptive Tonal Scale Section (shared pill styles in color-cards.css) */
+.shades-breakdown {
+  display: flex;
+}
+
+.shade-segment {
+  flex: 1 1 0;
+  padding: 0;
+  color: var(--shade-seg-fg, inherit);
+  background: var(--shade-seg-bg, transparent);
+}
+
+.shade-segment > span {
+  line-height: var(--lh-none);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.shade-segment:is(:hover, :focus-visible) > span {
+  opacity: 1;
+}

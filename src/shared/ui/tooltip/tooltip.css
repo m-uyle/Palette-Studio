@@ -1,0 +1,12 @@
+.ui-tooltip {
+  inset-block-start: var(--tooltip-block, auto);
+  inset-inline-start: var(--tooltip-inline, auto);
+  /* Fallback stacking order when Popover API is unavailable */
+  z-index: var(--z-dropdown);
+  max-inline-size: min(20rem, calc(100dvw - var(--space-4)));
+  padding: var(--pad-xs) var(--pad-md);
+  font-size: var(--font-size-xs);
+  overflow-wrap: break-word;
+  border-color: color-mix(in oklab, var(--text-inverted) 12%, transparent);
+  box-shadow: var(--shadow-sm);
+}

@@ -1,0 +1,294 @@
+.gamut-curves-stage {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pad-md);
+  align-items: stretch;
+  inline-size: 100%;
+  min-block-size: 0;
+}
+
+.gamut-slice-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: var(--pad-md);
+  background: var(--surface-secondary);
+  border-radius: calc(var(--radius-lg) - var(--pad-md));
+}
+
+.gamut-slice-header {
+  position: absolute;
+  inset-block-start: var(--pad-md);
+  inset-inline-end: var(--pad-md);
+  z-index: var(--z-raised);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.gamut-slice-legend {
+  display: inline-flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.gamut-legend-item {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.gamut-legend-line {
+  inline-size: 14px;
+  block-size: 0;
+  border-block-start: 2px dashed var(--text-main);
+}
+
+.gamut-legend-line.is-print {
+  border-block-start-color: var(--color-brand);
+  border-block-start-style: dotted;
+}
+
+.gamut-canvas-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: 14rem;
+}
+
+.gamut-slice-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.gamut-slice-canvas:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.gamut-canvas-tooltip {
+  position: absolute;
+  z-index: var(--z-hover);
+  padding: var(--pad-xs) var(--pad-md);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  color: var(--palette-neutral-0);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--palette-neutral-950);
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 10px));
+  transition: var(--tr-color);
+}
+
+.gamut-canvas-tooltip.is-visible {
+  opacity: 1;
+}
+
+.gamut-controls-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad-md);
+  min-inline-size: 0;
+}
+
+.gamut-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gamut-ctrl-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.gamut-ctrl-row .slide-switcher {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.gamut-reset-btn {
+  flex-shrink: 0;
+  inline-size: var(--control-h-md);
+  block-size: var(--control-h-md);
+  padding: 0;
+}
+
+.gamut-custom-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gamut-shades-footer {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  gap: var(--pad-md);
+}
+
+.gamut-shades-stage {
+  border-radius: var(--radius-pill);
+}
+
+.gamut-shades-stage.is-contrast {
+  padding: var(--pad-md);
+  background: var(--contrast-base-bg, var(--surface-primary));
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.gamut-shades-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(1.5rem, 1fr));
+  gap: 0;
+  overflow: clip;
+  border-radius: var(--radius-pill);
+}
+
+.gamut-shade-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  block-size: 2.25rem;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  border: 0;
+}
+
+.gamut-shade-chip small {
+  font-size: 0.625rem;
+  line-height: var(--lh-none);
+  opacity: 0.85;
+}
+
+.gamut-shades-strip.is-contrast {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* Suppresses shared .swatch-edge-overlay border on the contrast preview stage. */
+.gamut-shades-strip.is-contrast::after {
+  content: none;
+}
+
+.gamut-shades-strip.is-contrast .gamut-shade-chip {
+  block-size: 2.75rem;
+}
+
+.gamut-shade-chip.is-unreachable {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    color-mix(in oklab, currentcolor 8%, transparent) 4px 8px
+  );
+}
+
+.gamut-shade-chip.is-unreachable > span,
+.gamut-shade-chip.is-unreachable > small {
+  opacity: 0.52;
+}
+
+.gamut-contrast-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gamut-contrast-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.gamut-contrast-base {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-inline-size: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-regular);
+  color: var(--text-secondary);
+}
+
+.gamut-contrast-base-label {
+  flex-shrink: 0;
+  cursor: help;
+}
+
+.gamut-base-dropdown {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.gamut-base-dropdown .dropdown-trigger {
+  justify-content: flex-start;
+  block-size: var(--control-h-md);
+}
+
+.gamut-base-dropdown .dropdown-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gamut-base-dropdown .dropdown-chevron {
+  margin-inline-start: auto;
+}
+
+.gamut-base-dot {
+  flex-shrink: 0;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.gamut-contrast-range-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.gamut-contrast-range-grid .pill-slider-row {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.gamut-shade-chip.is-anchor > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 1.125rem;
+  padding-inline: var(--pad-xs);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-none);
+  color: var(--anchor-pill-fg, inherit);
+  background: var(--anchor-pill-bg, transparent);
+  border-radius: var(--radius-pill);
+}

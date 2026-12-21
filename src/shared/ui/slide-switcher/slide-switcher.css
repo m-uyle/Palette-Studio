@@ -1,0 +1,167 @@
+.slide-switcher {
+  --hover-extend: calc(var(--control-h-sm) / -2);
+
+  position: relative;
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  inline-size: 100%;
+  block-size: var(--control-h-sm);
+  padding: 0;
+  contain: layout style;
+  overflow: clip;
+  user-select: none;
+  background: var(--surface-tertiary);
+  border: 0;
+  border-radius: var(--radius-pill);
+  isolation: isolate;
+}
+
+.slide-switcher--inline {
+  display: inline-flex;
+  inline-size: auto;
+}
+
+.slide-switcher--sm {
+  --hover-extend: calc(var(--control-h-xs) / -2);
+
+  block-size: var(--control-h-xs);
+}
+
+.slide-switcher--lg {
+  --hover-extend: calc(var(--control-h-md) / -2);
+
+  block-size: var(--control-h-md);
+}
+
+.slide-switcher .slide-option {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+  min-block-size: 0;
+  padding-block: 0;
+  padding-inline: var(--pad-xs);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-none);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.slide-switcher--sm .slide-option {
+  padding-inline: var(--pad-xs);
+  font-size: var(--font-size-xs);
+}
+
+.slide-switcher-hover {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 0;
+  inline-size: var(--hover-w, 0px);
+  pointer-events: none;
+  background: var(--hover-state);
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: translateX(var(--hover-x, 0px));
+  transition: var(--tr-color);
+  will-change: transform, opacity;
+}
+
+.slide-switcher-hover[data-visible="true"] {
+  opacity: 1;
+}
+
+.slide-switcher-hover[data-flat-left] {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.slide-switcher-hover[data-flat-right] {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.slide-switcher-pill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  inline-size: var(--pill-w, 0px);
+  pointer-events: none;
+  background: var(--active-state);
+  border-radius: var(--radius-pill);
+  transform: translateX(var(--pill-x, 0px));
+  will-change: transform, inline-size;
+}
+
+.slide-switcher[data-pill-ready="true"] .slide-switcher-pill {
+  transition: var(--tr-pill);
+}
+
+.slide-switcher .slide-option.is-selected {
+  z-index: 2;
+  font-weight: var(--font-semibold);
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+.slide-switcher:has(.slide-switcher-pill) .slide-option.is-selected {
+  background: transparent;
+}
+
+.slide-switcher .slide-option:active:not(:disabled) {
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+.slide-switcher .slide-option:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: 1px;
+}
+
+.slide-switcher .slide-option:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+/* Seamless overlapping hover under active pill (eliminates hourglass gap) */
+.slide-switcher .slide-option:hover:not(.is-selected, :disabled) {
+  color: var(--text-main);
+  background: transparent;
+}
+
+.slide-switcher:where(:not(.folder-tabs, :has(.slide-switcher-hover)))
+  .slide-option:hover:not(.is-selected, :disabled)::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background: var(--hover-state);
+  border-radius: var(--radius-pill);
+  transition: var(--tr-color);
+}
+
+.slide-switcher:where(:not(.folder-tabs, :has(.slide-switcher-hover)))
+  .slide-option.is-selected
+  + .slide-option:hover:not(.is-selected, :disabled)::before {
+  inset-inline-start: var(--hover-extend);
+}
+
+.slide-switcher:where(:not(.folder-tabs, :has(.slide-switcher-hover)))
+  .slide-option:hover:not(.is-selected, :disabled):has(
+    + .slide-option.is-selected
+  )::before {
+  inset-inline-end: var(--hover-extend);
+}

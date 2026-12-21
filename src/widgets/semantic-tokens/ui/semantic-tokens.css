@@ -1,0 +1,171 @@
+.semantic-colors-grid {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+@container stage-hero (max-inline-size: 34rem) {
+  .semantic-colors-grid {
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.semantic-tile {
+  --radius-outer: calc(var(--radius-lg) - var(--pad-md));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: var(--pad-md);
+  color: var(--tile-fg);
+  user-select: none;
+  background: var(--tile-bg);
+  border-radius: var(--radius-outer);
+  box-shadow: var(--swatch-edge-ring);
+  isolation: isolate;
+}
+
+.semantic-tile-select {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+}
+
+.semantic-tile-select:focus-visible,
+.semantic-tile-action-btn:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: calc(var(--ring-width) * -1);
+}
+
+.semantic-tile-active-pill {
+  z-index: 1;
+  display: none;
+}
+
+.semantic-tile.is-active .semantic-tile-active-pill {
+  display: inline-flex;
+}
+
+.semantic-tile-actions {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: 50%;
+  z-index: 1;
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.semantic-tile:hover .semantic-tile-actions,
+.semantic-tile:has(:focus-visible) .semantic-tile-actions {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .semantic-tile-actions {
+    pointer-events: auto;
+    opacity: 1;
+  }
+}
+
+.semantic-tile-action-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-h-sm);
+  block-size: var(--control-h-sm);
+  padding: 0;
+  color: color-mix(in oklab, currentcolor 80%, transparent);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.semantic-tile-action-btn:hover:not(:disabled) {
+  color: currentcolor;
+  background: color-mix(in oklab, currentcolor 14%, transparent);
+}
+
+.semantic-tile-action-btn:active:not(:disabled) {
+  color: currentcolor;
+  background: color-mix(in oklab, currentcolor 22%, transparent);
+}
+
+.semantic-tile-action-btn.is-locked {
+  color: currentcolor;
+  background: color-mix(in oklab, currentcolor 18%, transparent);
+}
+
+.semantic-tile-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
+  align-items: flex-end;
+  justify-content: space-between;
+  min-inline-size: 0;
+  margin-block-start: auto;
+
+  /* Forward clicks on empty footer space to .semantic-tile-select */
+  pointer-events: none;
+}
+
+.semantic-tile-role {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-tight);
+  color: inherit;
+  white-space: nowrap;
+}
+
+.semantic-tile-hex {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  color: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.semantic-tile-hex:hover:not(:disabled) {
+  color: inherit;
+  background: color-mix(in oklab, currentcolor 14%, transparent);
+}
+
+.semantic-tile-hex:active:not(:disabled) {
+  background: color-mix(in oklab, currentcolor 20%, transparent);
+}
+
+.semantic-tile-hex:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}

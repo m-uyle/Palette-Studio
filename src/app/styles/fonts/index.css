@@ -1,0 +1,4 @@
+/* Allo Font Module — @font-face declarations, typography tokens & user configuration */
+@import "./allo-face.css";
+@import "./typography.css";
+@import "./allo-config.css";

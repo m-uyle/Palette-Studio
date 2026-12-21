@@ -1,0 +1,155 @@
+.scrub-target {
+  min-inline-size: 2.5rem;
+  padding-inline: var(--space-half);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  text-align: center;
+  touch-action: none;
+  cursor: ew-resize;
+  user-select: none;
+  border-radius: var(--radius-sm);
+}
+
+.scrub-target:hover {
+  background: var(--hover-state);
+}
+
+.scrub-target:active {
+  background: var(--active-state);
+}
+
+.scrub-floating-badge {
+  position: fixed;
+  inset: auto;
+  top: 0;
+  left: 0;
+  display: none;
+  padding: var(--pad-xs) var(--pad-md);
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-regular);
+  color: var(--palette-neutral-0);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  background: var(--palette-neutral-950);
+  border: 0;
+  border-radius: var(--radius-pill);
+  transform: translate3d(var(--scrub-x, 0), var(--scrub-y, 0), 0)
+    translate(-50%, calc(-100% - var(--space-2)));
+}
+
+.scrub-floating-badge:is(:popover-open, .visible) {
+  display: block;
+}
+
+.inline-num-input {
+  inline-size: 3.75rem;
+  padding-block: var(--pad-xs);
+  padding-inline: var(--pad-md);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-regular);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  text-align: end;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.inline-num-input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.inline-num-input:active:not(:disabled) {
+  background: var(--surface-secondary);
+}
+
+.inline-num-input:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.inline-num-input:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: calc(var(--ring-offset) * -1);
+}
+
+/* Unified Step Scrubber Pill */
+.step-scrubber {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  block-size: var(--control-h-md);
+  padding-block: 0;
+  padding-inline: var(--pad-xs);
+  user-select: none;
+  background: var(--surface-tertiary);
+  border-radius: var(--radius-pill);
+}
+
+.step-scrubber-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-h-xs);
+  block-size: var(--control-h-xs);
+  padding: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.step-scrubber-btn:hover:not(:disabled) {
+  color: var(--text-main);
+  background: var(--hover-state);
+}
+
+.step-scrubber-btn:active:not(:disabled) {
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+.step-scrubber-btn:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.step-scrubber-val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  block-size: var(--control-h-sm);
+  padding-inline: var(--pad-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-none);
+  color: var(--text-main);
+  text-align: center;
+  white-space: nowrap;
+  touch-action: none;
+  cursor: ew-resize;
+  user-select: none;
+  border-radius: var(--radius-sm);
+}
+
+.step-scrubber-val:hover {
+  background: var(--hover-state);
+}
+
+.step-scrubber-val:active {
+  background: var(--active-state);
+}
+
+:is(.scrub-target, .step-scrubber-btn, .step-scrubber-val):focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}

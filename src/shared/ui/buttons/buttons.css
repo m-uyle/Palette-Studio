@@ -1,0 +1,180 @@
+.action-btn {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  block-size: var(--control-h-md);
+  padding-block: 0;
+  padding-inline: var(--pad-md);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-regular);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface-secondary);
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.action-btn:hover:not(:disabled) {
+  color: var(--text-main);
+  background: var(--hover-state);
+}
+
+.action-btn:active:not(:disabled),
+.action-btn.is-active {
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+.action-btn:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.action-btn:disabled,
+.action-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.action-btn[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+/* Variants */
+.action-btn-primary {
+  gap: var(--space-2);
+  font-weight: var(--font-semibold);
+  color: var(--text-inverted);
+  background: var(--text-main);
+}
+
+.action-btn-primary:hover:not(:disabled) {
+  color: var(--text-inverted);
+  background: var(--surface-primary-btn-hover);
+}
+
+.action-btn-primary:active:not(:disabled) {
+  color: var(--text-inverted);
+  background: var(--surface-primary-btn-active);
+}
+
+.action-btn-primary:disabled,
+.action-btn-primary[aria-disabled="true"] {
+  color: #fff;
+  background: color-mix(in oklab, var(--text-main) 22%, var(--surface-primary));
+  opacity: 1;
+}
+
+.action-btn-secondary {
+  font-weight: var(--font-semibold);
+  color: var(--text-main);
+  background: var(--surface-tertiary);
+}
+
+.action-btn-brand {
+  font-weight: var(--font-semibold);
+  color: var(--text-inverted);
+  background: var(--color-brand);
+}
+
+.action-btn-brand:hover:not(:disabled) {
+  color: var(--text-inverted);
+  background: var(--color-brand-hover);
+}
+
+.action-btn-brand:active:not(:disabled) {
+  color: var(--text-inverted);
+  background: var(--color-brand-active);
+}
+
+/* purgecss start ignore */
+.action-btn-ghost {
+  color: var(--text-muted);
+  background: transparent;
+}
+/* purgecss end ignore */
+
+.action-btn-danger {
+  font-weight: var(--font-semibold);
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.action-btn-danger:hover:not(:disabled) {
+  color: var(--text-inverted);
+  background: var(--color-danger);
+}
+
+.action-btn-danger:active:not(:disabled) {
+  color: var(--text-inverted);
+  background: var(--color-danger-active);
+}
+
+:is(.action-btn-primary, .action-btn-brand, .action-btn-danger):active:not(
+  :disabled
+) {
+  transform: scale(var(--scale-press));
+}
+
+/* Sizes */
+.action-btn-icon {
+  min-inline-size: var(--control-h-md);
+  padding-inline: 0;
+}
+
+.action-btn-sm {
+  block-size: var(--control-h-sm);
+  padding-inline: var(--pad-md);
+  border-radius: var(--radius-sm);
+}
+
+.action-btn-sm.action-btn-icon {
+  min-inline-size: var(--control-h-sm);
+  padding-inline: 0;
+}
+
+/* Slots */
+.btn-leading {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Segmented Capsule Group */
+.toolbar-capsule {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  block-size: var(--control-h-md);
+  padding: var(--pad-xs);
+  background: var(--surface-secondary);
+  border-radius: var(--radius-pill);
+}
+
+.toolbar-capsule .action-btn {
+  block-size: var(--control-h-sm);
+  padding-inline: var(--pad-md);
+  background: transparent;
+}
+
+.toolbar-capsule .action-btn:hover:not(:disabled) {
+  color: var(--text-main);
+  background: var(--surface-primary);
+}
+
+.toolbar-capsule .action-btn:active:not(:disabled) {
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+.toolbar-capsule .action-btn-icon {
+  min-inline-size: var(--control-h-sm);
+  padding-inline: var(--pad-md);
+}

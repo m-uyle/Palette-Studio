@@ -1,0 +1,560 @@
+/* Header & Controls */
+.view-pane-datavis:not([hidden]) {
+  overflow: hidden;
+}
+
+.datavis-header {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.datavis-title-group,
+.datavis-card-top,
+.datavis-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.datavis-card-top {
+  justify-content: space-between;
+  min-block-size: var(--control-h-md);
+}
+
+.datavis-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.datavis-classes-group {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.datavis-ctrl-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-medium);
+  color: var(--text-muted);
+}
+
+/* Distinguishability Metric Pill Badge */
+.datavis-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--control-h-md);
+  padding-inline: var(--pad-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-none);
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+
+.datavis-metric-pill.safe {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.datavis-metric-pill.warning {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+/* Grid & Row Zones */
+.datavis-scales-grid {
+  --scroll-fade-bottom-size: calc(var(--space-8) + var(--space-3));
+
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-8);
+  inline-size: 100%;
+  min-block-size: 0;
+  padding-inline-end: var(--pad-xs);
+  overflow: clip auto;
+  overscroll-behavior: contain;
+}
+
+.datavis-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.datavis-card-title {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-none);
+  color: var(--text-main);
+}
+
+.datavis-section-toggle {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.datavis-section-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-h-xs);
+  block-size: var(--control-h-xs);
+  color: var(--text-muted);
+}
+
+.datavis-section-toggle:hover .datavis-section-toggle-icon {
+  color: var(--text-main);
+}
+
+.datavis-card.is-collapsed .datavis-section-toggle-icon {
+  transform: rotate(-90deg);
+}
+
+.datavis-card.is-collapsed > :not(.datavis-card-top),
+.datavis-card.is-collapsed > .datavis-card-top > :not(.datavis-card-meta) {
+  display: none;
+}
+
+/* Shared inline control focus indicator */
+:is(
+  .datavis-section-toggle,
+  .datavis-pole-swap-btn,
+  .datavis-row-remove-btn,
+  .datavis-auto-best-btn,
+  .datavis-pole-circle-trigger,
+  .datavis-cyclic-seg
+):focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Shared circular icon button base */
+.datavis-pole-swap-btn,
+.datavis-row-remove-btn,
+.datavis-pole-circle-trigger {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-h-md);
+  block-size: var(--control-h-md);
+  aspect-ratio: 1;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+}
+
+/* Shared full-width flex row */
+.datavis-seq-row,
+.datavis-biv-toolbar {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  inline-size: 100%;
+}
+
+/* Shared swatch circle base */
+.datavis-seq-dot,
+.datavis-pole-dot {
+  display: block;
+  aspect-ratio: 1;
+  background: var(--swatch-bg);
+  border-radius: 50%;
+  box-shadow: var(--swatch-edge-ring);
+}
+
+/* Sequential Ramps Stack */
+.datavis-seq-dot {
+  flex: 0 0 var(--control-h-md);
+  inline-size: var(--control-h-md);
+  block-size: var(--control-h-md);
+}
+
+.datavis-pole-dot {
+  flex: 0 0 var(--space-2);
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+}
+
+/* Shared vertical flex stack */
+.datavis-seq-stack,
+.datavis-div-body,
+.datavis-div-item,
+.datavis-cyclic-wrap,
+.datavis-biv-container,
+.datavis-biv-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.datavis-seq-stack,
+.datavis-div-body {
+  inline-size: 100%;
+}
+
+.datavis-pole-option-main {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+/* Scale Strip (Shared across Sequential, Diverging & Cyclic) */
+.datavis-scale-strip {
+  position: relative;
+  display: flex;
+  gap: 0;
+  block-size: var(--control-h-md);
+  overflow: clip;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.datavis-seq-row .datavis-scale-strip {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.datavis-scale-strip::after {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hover);
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.datavis-scale-step,
+.datavis-biv-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--swatch-fg);
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--swatch-bg);
+  border: 0;
+  border-radius: 0;
+}
+
+.datavis-scale-step {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding-block: 0;
+  padding-inline: var(--pad-xs);
+}
+
+.datavis-scale-step:hover {
+  z-index: var(--z-raised);
+  filter: brightness(1.04);
+}
+
+button.datavis-scale-step:focus-visible,
+button.datavis-biv-cell:focus-visible {
+  z-index: var(--z-focus);
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: -2px;
+}
+
+.datavis-step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-none);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.datavis-scale-step:hover .datavis-step-label,
+button.datavis-scale-step:focus-visible .datavis-step-label {
+  opacity: 0.95;
+}
+
+/* Diverging & Bivariate Pole Dropdowns */
+.datavis-pole-dropdown .dropdown-trigger {
+  gap: var(--space-2);
+  inline-size: 100%;
+  block-size: var(--control-h-md);
+}
+
+.datavis-pole-option-hex {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* Swap Button */
+.datavis-pole-swap-btn {
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.datavis-pole-swap-btn svg {
+  inline-size: var(--icon-size-lg);
+  block-size: var(--icon-size-lg);
+}
+
+.datavis-pole-swap-btn:hover {
+  color: var(--text-main);
+  background: var(--hover-state);
+}
+
+.datavis-pole-swap-btn:active {
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+/* Auto Match Button */
+.datavis-auto-best-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--control-h-md);
+  padding-block: 0;
+  padding-inline: var(--pad-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-main);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface-tertiary);
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.datavis-auto-best-btn:hover:not(:disabled) {
+  background: var(--hover-state);
+}
+
+.datavis-auto-best-btn:active:not(:disabled) {
+  background: var(--active-state);
+}
+
+.datavis-auto-best-btn:disabled {
+  font-weight: var(--font-regular);
+  color: var(--text-muted);
+  pointer-events: none;
+  background: transparent;
+  opacity: 0.65;
+}
+
+.datavis-div-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.datavis-div-strip-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.datavis-pole-circle-dropdown {
+  flex-shrink: 0;
+  inline-size: auto;
+}
+
+.datavis-pole-circle-dropdown .dropdown-panel {
+  inline-size: max-content;
+  min-inline-size: 10rem;
+}
+
+.datavis-pole-circle-trigger {
+  color: var(--swatch-fg);
+  background: var(--swatch-bg);
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.datavis-pole-circle-trigger:hover {
+  filter: brightness(0.95);
+}
+
+.datavis-div-center-match {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: var(--z-raised);
+  block-size: var(--control-h-xs);
+  padding-inline: var(--pad-md);
+  font-size: var(--font-size-xs);
+  background: var(--surface-primary);
+  box-shadow: var(--swatch-edge-ring);
+  transform: translate(-50%, -50%);
+}
+
+.datavis-div-center-match:hover {
+  background: var(--surface-tertiary);
+}
+
+.datavis-row-remove-btn {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.datavis-row-remove-btn:hover {
+  color: var(--color-danger-active);
+  background: color-mix(in oklab, var(--color-danger) 22%, transparent);
+}
+
+.datavis-row-add-btn {
+  inline-size: 100%;
+  block-size: var(--control-h-md);
+  background: var(--surface-tertiary);
+}
+
+/* Cyclic Scales (Full-Width Stadium Loop) */
+.datavis-cyclic-stops,
+.datavis-cyclic-right-controls {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.datavis-cyclic-loop-box {
+  --cyclic-loop-height: 6rem;
+  --cyclic-inner-inset: calc(
+    (var(--cyclic-loop-height) - var(--control-h-md)) /
+    2
+  );
+
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--cyclic-loop-height);
+}
+
+.datavis-cyclic-svg-host,
+.datavis-cyclic-loop-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.datavis-cyclic-inner {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--cyclic-inner-inset);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.datavis-cyclic-inner > * {
+  pointer-events: auto;
+}
+
+.datavis-cyclic-stops {
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.datavis-cyclic-right-controls {
+  flex-shrink: 0;
+  gap: var(--space-1);
+}
+
+.datavis-cyclic-inner .step-scrubber {
+  gap: 0;
+  padding-inline: var(--space-half);
+}
+
+.datavis-cyclic-inner .step-scrubber-val {
+  min-inline-size: 0;
+  padding-inline: var(--space-1);
+}
+
+.datavis-cyclic-seg {
+  cursor: pointer;
+}
+
+.datavis-cyclic-seg:hover {
+  filter: brightness(1.04);
+}
+
+.datavis-cyclic-outline {
+  pointer-events: none;
+  fill: none;
+  stroke: var(--divider-subtle);
+  stroke-width: 1;
+}
+
+/* Bivariate Matrix */
+.datavis-biv-toolbar {
+  flex-wrap: nowrap;
+}
+
+.datavis-biv-toolbar .datavis-pole-dropdown {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.datavis-biv-toolbar .dropdown-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.datavis-biv-grid {
+  --biv-grid-height: 9rem;
+  --biv-grid-size: 3;
+
+  display: grid;
+  grid-template-rows: repeat(var(--biv-grid-size), 1fr);
+  grid-template-columns: repeat(var(--biv-grid-size), 1fr);
+  gap: 0;
+  inline-size: 100%;
+  block-size: var(--biv-grid-height);
+  overflow: clip;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.datavis-biv-cell {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+}
+
+.datavis-biv-cell-lbl {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.datavis-biv-cell:hover .datavis-biv-cell-lbl,
+button.datavis-biv-cell:focus-visible .datavis-biv-cell-lbl {
+  opacity: 0.95;
+}

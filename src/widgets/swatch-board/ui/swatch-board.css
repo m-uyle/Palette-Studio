@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Palette Swatch Board (Table/List panel for Color Cards tab)
+   ========================================================================== */
+
+.swatch-board-stage {
+  --swatch-row-h: calc(var(--control-h-md) + var(--pad-xs) * 2);
+  --swatch-grid-cols: var(--control-h-md) minmax(5.5rem, 8.5rem) 5.25rem 6.5rem
+    6.25rem 5rem minmax(4rem, 1fr);
+  --swatch-divider-w: 1px;
+
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-block-size: 0;
+}
+
+.swatch-board-header {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: var(--swatch-grid-cols);
+  gap: var(--space-2);
+  align-items: center;
+  padding-block: var(--pad-xs);
+  padding-inline: calc(var(--pad-xs) + var(--swatch-row-h) + var(--space-2))
+    calc(var(--pad-xs) + var(--swatch-row-h) * 2 + var(--space-2) * 2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-none);
+  color: var(--text-muted);
+  text-align: start;
+  user-select: none;
+}
+
+.swatch-board-header
+  :is(
+    .swatch-col-hex,
+    .swatch-col-oklch,
+    .swatch-col-cmyk,
+    .swatch-col-pantone
+  ) {
+  padding-inline-start: calc(var(--space-2) + var(--swatch-divider-w));
+  text-align: start;
+}
+
+.swatch-board {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-block-size: 0;
+  overflow: clip auto;
+  overscroll-behavior: contain;
+}
+
+.swatch-row {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.swatch-tile {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: var(--swatch-grid-cols);
+  gap: var(--space-2);
+  align-items: center;
+  min-inline-size: 0;
+  padding: var(--pad-xs);
+  padding-inline-end: var(--pad-md);
+  overflow: clip;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface-secondary);
+  border-radius: var(--radius-pill);
+}
+
+.swatch-tile:hover,
+.swatch-tile.is-active {
+  background: var(--hover-state);
+}
+
+.swatch-tile:active {
+  background: var(--active-state);
+}
+
+.swatch-tile:focus-visible,
+.swatch-row-lock-btn:focus-visible,
+.swatch-row-reroll-btn:focus-visible,
+.swatch-row-remove-btn:focus-visible,
+.swatch-tile-eyedropper-btn:focus-visible,
+.swatch-tile-hex:focus-visible,
+.swatch-tile-oklch:focus-visible,
+.swatch-tile-cmyk:focus-visible,
+.swatch-tile-pantone:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.swatch-tile:focus-visible {
+  outline-offset: 2px;
+}
+
+.swatch-row-lock-btn,
+.swatch-row-reroll-btn,
+.swatch-row-remove-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--swatch-row-h);
+  block-size: var(--swatch-row-h);
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.swatch-row-lock-btn {
+  color: var(--text-muted);
+  background: var(--surface-secondary);
+  opacity: 0.55;
+}
+
+.swatch-row-reroll-btn {
+  color: var(--text-secondary);
+  background: var(--surface-tertiary);
+}
+
+.swatch-row-lock-btn:hover,
+.swatch-row-reroll-btn:hover:not(:disabled) {
+  color: var(--text-main);
+  background: var(--hover-state);
+  opacity: 1;
+}
+
+.swatch-row-lock-btn.is-locked {
+  color: var(--text-main);
+  background: var(--active-state);
+  opacity: 1;
+}
+
+.swatch-row-remove-btn {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.swatch-row-remove-btn:hover:not(:disabled) {
+  color: var(--color-danger-active);
+  background: color-mix(in oklab, var(--color-danger) 22%, transparent);
+}
+
+.swatch-row-lock-btn:focus-visible,
+.swatch-row-reroll-btn:focus-visible,
+.swatch-row-remove-btn:focus-visible {
+  opacity: 1;
+}
+
+.swatch-row-reroll-btn:disabled,
+.swatch-row-remove-btn:disabled {
+  pointer-events: none;
+  opacity: var(--opacity-disabled);
+}
+
+.swatch-tile-color {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--control-h-md);
+  block-size: var(--control-h-md);
+  padding: var(--space-1);
+  overflow: clip;
+  background: var(--swatch-tile-bg);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.swatch-tile-eyedropper-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  color: var(--palette-neutral-0);
+  cursor: pointer;
+  background: color-mix(in oklab, var(--palette-neutral-950) 18%, transparent);
+  border: 0;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+}
+
+.swatch-tile-color:hover .swatch-tile-eyedropper-btn,
+.swatch-tile-eyedropper-btn:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .swatch-tile-eyedropper-btn {
+    opacity: 0.75;
+  }
+}
+
+.swatch-tile-eyedropper-btn:focus-visible {
+  outline-offset: -2px;
+}
+
+.swatch-tile-role,
+.swatch-tile-role-input {
+  min-inline-size: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-tight);
+  color: var(--text-main);
+}
+
+.swatch-tile-role {
+  max-inline-size: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: text;
+}
+
+.swatch-tile-role-input {
+  inline-size: 100%;
+  padding: 0 var(--pad-xs);
+  font-family: inherit;
+  outline: var(--ring-width) solid var(--ring);
+  background: var(--surface-primary);
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.swatch-tile-hex,
+.swatch-tile-oklch,
+.swatch-tile-cmyk,
+.swatch-tile-pantone {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-1);
+  align-items: center;
+  align-self: stretch;
+  justify-content: flex-start;
+  padding-block: var(--pad-xs);
+  padding-inline: var(--space-2) var(--pad-xs);
+  margin-block: calc(var(--pad-xs) * -1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  color: var(--text-main);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border-block: 0;
+  border-inline-start: var(--swatch-divider-w) solid var(--divider-subtle);
+  border-inline-end: 0;
+  border-radius: 0;
+  isolation: isolate;
+}
+
+.swatch-tile-hex:disabled,
+.swatch-tile-oklch:disabled,
+.swatch-tile-cmyk:disabled,
+.swatch-tile-pantone:disabled {
+  cursor: default;
+  opacity: var(--opacity-disabled);
+}
+
+.swatch-tile-hex::before,
+.swatch-tile-oklch::before,
+.swatch-tile-cmyk::before,
+.swatch-tile-pantone::before {
+  position: absolute;
+  inset: var(--space-1);
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  border-radius: var(--radius-pill);
+}
+
+.swatch-tile-hex:hover:not(:disabled)::before,
+.swatch-tile-oklch:hover:not(:disabled)::before,
+.swatch-tile-cmyk:hover:not(:disabled)::before,
+.swatch-tile-pantone:hover:not(:disabled)::before {
+  background: color-mix(in oklab, var(--text-main) 10%, transparent);
+}
+
+.swatch-tile-hex:active:not(:disabled)::before,
+.swatch-tile-oklch:active:not(:disabled)::before,
+.swatch-tile-cmyk:active:not(:disabled)::before,
+.swatch-tile-pantone:active:not(:disabled)::before {
+  background: color-mix(in oklab, var(--text-main) 16%, transparent);
+}
+
+.swatch-tile-pantone {
+  padding-inline-end: var(--space-2);
+  border-inline-end: var(--swatch-divider-w) solid var(--divider-subtle);
+}
+
+.swatch-tile-tonal {
+  position: relative;
+  display: flex;
+  flex: 0 1 var(--control-h-md);
+  inline-size: 100%;
+  block-size: calc(var(--space-2) + var(--space-half));
+  min-block-size: calc(var(--space-2) + var(--space-half));
+  overflow: clip;
+  border-radius: var(--radius-pill);
+}
+
+.swatch-tile-tone {
+  flex: 1 1 0;
+  block-size: 100%;
+  background: var(--swatch-tone-bg);
+}
+
+.swatch-tile-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-half) var(--pad-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-none);
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+
+.swatch-tile-pill.is-warn {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+@container stage-hero (inline-size <= 44rem) {
+  .swatch-board-stage {
+    --swatch-grid-cols: var(--control-h-md) minmax(4.5rem, 1fr) 5rem
+      minmax(4rem, 1fr);
+  }
+
+  .swatch-col-oklch,
+  .swatch-col-cmyk,
+  .swatch-col-pantone,
+  .swatch-tile-oklch,
+  .swatch-tile-cmyk,
+  .swatch-tile-pantone {
+    display: none;
+  }
+}

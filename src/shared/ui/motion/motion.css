@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Unified Tactile Feedback & Overlay Motion Primitives
+   ========================================================================== */
+
+/* Standard Interactive Controls (buttons, triggers, tabs, icons, chips) */
+:where(
+  .action-btn,
+  .dropdown-trigger,
+  .dropdown-option,
+  .slide-option,
+  .modal-tab,
+  .modal-subtab,
+  .theme-switch-btn,
+  .rail-help-btn,
+  .rail-lock-btn,
+  .lock-btn,
+  .parameter-nudge-btn,
+  .polar-slider-nudge,
+  .swatch-row-lock-btn,
+  .swatch-row-reroll-btn,
+  .swatch-row-remove-btn,
+  .swatch-tile-eyedropper-btn,
+  .swatch-copy-btn,
+  .role-edit-btn,
+  .saved-add-btn,
+  .saved-footer-icon-btn,
+  .saved-palette-btn,
+  .metric-inline-status,
+  .spot-catalog-trigger,
+  .datavis-pole-btn,
+  .datavis-step-chip,
+  .gradient-copy-btn,
+  .shade-segment,
+  .accessible-token,
+  .palette-bars-semantic-cell,
+  .semantic-lock-btn,
+  .view-inspector-trigger,
+  .matrix-safe-toggle,
+  .history-palette-item,
+  .saved-palette-preview,
+  .data-row,
+  .swatch-tile-hex,
+  .swatch-tile-oklch,
+  .swatch-tile-cmyk,
+  .swatch-tile-pantone,
+  .shade-stop-chip,
+  .gradient-card,
+  .semantic-color-card
+) {
+  transition: var(--tr-tactile);
+}
+
+/* Tactile Press Response (excludes .matrix-safe-toggle & .palette-bar by design) */
+:where(
+  .action-btn,
+  .dropdown-trigger,
+  .dropdown-option,
+  .slide-option,
+  .modal-tab,
+  .modal-subtab,
+  .theme-switch-btn,
+  .rail-help-btn,
+  .rail-lock-btn,
+  .lock-btn,
+  .parameter-nudge-btn,
+  .polar-slider-nudge,
+  .swatch-row-lock-btn,
+  .swatch-row-reroll-btn,
+  .swatch-row-remove-btn,
+  .swatch-tile-eyedropper-btn,
+  .swatch-copy-btn,
+  .role-edit-btn,
+  .saved-add-btn,
+  .saved-footer-icon-btn,
+  .saved-palette-btn,
+  .metric-inline-status,
+  .spot-catalog-trigger,
+  .datavis-pole-btn,
+  .datavis-step-chip,
+  .gradient-copy-btn,
+  .shade-segment,
+  .accessible-token,
+  .palette-bars-semantic-cell,
+  .semantic-lock-btn,
+  .view-inspector-trigger
+):active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--press-scale, var(--scale-press-md)));
+  transition: var(--tr-tactile-press);
+}
+
+/* Subtle Press Response for Swatch Rows, Previews & Cards */
+:where(
+  .history-palette-item,
+  .saved-palette-preview,
+  .data-row,
+  .swatch-tile-hex,
+  .swatch-tile-oklch,
+  .swatch-tile-cmyk,
+  .swatch-tile-pantone,
+  .shade-stop-chip,
+  .gradient-card,
+  .semantic-color-card
+):active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--scale-press-swatch));
+  transition: var(--tr-tactile-press);
+}
+
+/* Calibrated Press Scales by Element Footprint */
+:where(
+  .action-btn-icon,
+  .parameter-nudge-btn,
+  .polar-slider-nudge,
+  .saved-palette-btn,
+  .saved-add-btn,
+  .saved-footer-icon-btn,
+  .swatch-row-lock-btn,
+  .swatch-row-reroll-btn,
+  .swatch-row-remove-btn,
+  .swatch-tile-eyedropper-btn,
+  .swatch-copy-btn,
+  .role-edit-btn,
+  .rail-lock-btn,
+  .rail-help-btn,
+  .semantic-lock-btn
+) {
+  --press-scale: var(--scale-press-sm);
+}
+
+:where(.rail-generate-btn, .cards-io-export) {
+  --press-scale: var(--scale-press-lg);
+}
+
+/* Unified Chevron / Arrow Rotation */
+:where(
+  .dropdown-chevron,
+  .view-inspector-chevron,
+  .rail-toggle-arrow,
+  .gradient-group-toggle-btn svg,
+  .datavis-section-toggle-icon
+) {
+  transition: var(--tr-chevron);
+}
+
+/* Snappy Collapsible <details> Sections */
+:where(details)::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size var(--dur-base) var(--ease-standard),
+    opacity var(--dur-fast) var(--ease-standard),
+    content-visibility var(--dur-base) allow-discrete;
+}
+
+:where(details[open])::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Unified Overlay Entrance & Exit Motion (Popovers, Dropdowns, Dialogs, Toasts) */
+:where(
+  .dropdown-panel[popover],
+  .dropdown-panel[data-popover-fallback="true"],
+  .toast-notice[popover]
+) {
+  will-change: transform, opacity;
+}
+
+:where(
+  .dropdown-panel[popover]:popover-open,
+  .dropdown-panel[data-popover-fallback="true"]
+) {
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+  transform-origin: top center;
+  transition:
+    var(--tr-dropdown),
+    display var(--dur-base) allow-discrete,
+    overlay var(--dur-base) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.84);
+  }
+}
+
+:where(dialog.modal-dialog[open]) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    var(--tr-modal),
+    display var(--dur-slow) allow-discrete,
+    overlay var(--dur-slow) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+:where(dialog.modal-dialog)::backdrop {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    display var(--dur-slow) allow-discrete,
+    overlay var(--dur-slow) allow-discrete;
+}
+
+:where(dialog.modal-dialog[open])::backdrop {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+:where(.toast-notice[popover]:popover-open) {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  transition:
+    var(--tr-surface),
+    display var(--dur-base) allow-discrete,
+    overlay var(--dur-base) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px) scale(0.98);
+  }
+}

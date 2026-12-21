@@ -1,0 +1,65 @@
+/* Layer cascade order */
+@layer tokens, reset, layout, shared, widgets, pages, utilities;
+
+/* Design Tokens & Font Faces */
+@import "./fonts/index.css" layer(tokens);
+@import "./tokens.css" layer(tokens);
+@import "./motion.css" layer(tokens);
+
+/* Base Reset & Document Typography */
+@import "./base.css" layer(reset);
+
+/* App Shell & Global Layout */
+@import "./layout/app-shell.css" layer(layout);
+
+/* Shared UI Primitives */
+@import "../../shared/ui/motion/motion.css" layer(shared);
+@import "../../shared/ui/buttons/buttons.css" layer(shared);
+@import "../../shared/ui/active-pill/active-pill.css" layer(shared);
+@import "../../shared/ui/dialog/dialog.css" layer(shared);
+@import "../../shared/ui/dialog/confirm-dialog.css" layer(shared);
+@import "../../shared/ui/dropdown-menu/dropdown-menu.css" layer(shared);
+@import "../../shared/ui/empty-state/empty-state.css" layer(shared);
+@import "../../shared/ui/icons/icons.css" layer(shared);
+@import "../../shared/ui/lock-button/lock-button.css" layer(shared);
+@import "../../shared/ui/pill-slider/pill-slider.css" layer(shared);
+@import "../../shared/ui/range-slider/range-slider.css" layer(shared);
+@import "../../shared/ui/scrollbar/scrollbar.css" layer(shared);
+@import "../../shared/ui/scrollbar/scroll-fade.css" layer(shared);
+@import "../../shared/ui/scrubber/scrubber.css" layer(shared);
+@import "../../shared/ui/slide-switcher/slide-switcher.css" layer(shared);
+@import "../../shared/ui/folder-tabs/folder-tabs.css" layer(shared);
+@import "../../shared/ui/status-badges/status-badges.css" layer(shared);
+@import "../../shared/ui/swatch-edge/swatch-edge.css" layer(shared);
+@import "../../shared/ui/overlay-pill/overlay-pill.css" layer(shared);
+@import "../../shared/ui/toast/toast.css" layer(shared);
+@import "../../shared/ui/tooltip/tooltip.css" layer(shared);
+
+/* Feature Widgets */
+@import "../../widgets/sidebar/ui/sidebar.css" layer(widgets);
+@import "../../widgets/sidebar/ui/sidebar-history.css" layer(widgets);
+@import "../../widgets/palette-bars/ui/palette-bars.css" layer(widgets);
+@import "../../widgets/color-cards/ui/color-cards.css" layer(widgets);
+@import "../../widgets/color-cards/ui/sections/card-metrics.css" layer(widgets);
+@import "../../widgets/color-cards/ui/sections/card-tonal.css" layer(widgets);
+@import "../../widgets/color-cards/ui/sections/card-accessible.css"
+  layer(widgets);
+@import "../../widgets/swatch-board/ui/swatch-board.css" layer(widgets);
+@import "../../widgets/color-cards/ui/hlc-sliders/hlc-sliders.css"
+  layer(widgets);
+@import "../../widgets/live-preview/ui/live-preview.css" layer(widgets);
+@import "../../widgets/gamut-curves/ui/gamut-curves.css" layer(widgets);
+@import "../../widgets/paired-gradients/ui/paired-gradients.css" layer(widgets);
+@import "../../widgets/contrast-matrix/ui/contrast-matrix.css" layer(widgets);
+@import "../../widgets/semantic-tokens/ui/semantic-tokens.css" layer(widgets);
+@import "../../widgets/datavis-scales/ui/datavis-scales.css" layer(widgets);
+@import "../../widgets/modals/ui/modals.css" layer(widgets);
+
+/* Pages */
+@import "../../pages/studio/ui/studio-page.css" layer(pages);
+
+/* Responsive & Utilities (highest unforced layer precedence) */
+@import "./responsive.css" layer(utilities);
+@import "./utilities.css" layer(utilities);
+@import "./display-properties.css" layer(utilities);
+@import "../../shared/ui/in-situ-feedback/in-situ-feedback.css" layer(utilities);

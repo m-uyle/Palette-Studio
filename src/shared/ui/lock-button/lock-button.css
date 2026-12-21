@@ -1,0 +1,38 @@
+:where(.param-lock) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--control-h-xs);
+  block-size: var(--control-h-xs);
+  padding: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+:where(.param-lock).is-locked {
+  color: var(--text-main);
+  background: var(--surface-secondary);
+}
+
+:where(.param-lock):hover:not(:disabled, [aria-disabled="true"]) {
+  color: var(--text-main);
+  background: var(--hover-state);
+}
+
+:where(.param-lock):active:not(:disabled, [aria-disabled="true"]) {
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+:where(.param-lock):focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+:where(.param-lock):is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}

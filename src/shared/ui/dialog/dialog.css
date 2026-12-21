@@ -1,0 +1,23 @@
+:where(dialog.modal-dialog) {
+  inline-size: fit-content;
+  max-inline-size: min(92vw, 60rem);
+  max-block-size: min(90svh, calc(100svh - var(--space-8)));
+  padding: 0;
+  margin: auto;
+  overflow: visible;
+  overscroll-behavior: contain;
+  color: var(--text-main);
+  background: transparent;
+  border: 0;
+}
+
+:where(dialog.modal-dialog)::backdrop {
+  overflow: clip;
+  overscroll-behavior: contain;
+  background: var(--overlay-backdrop);
+}
+
+:where(dialog.modal-dialog:focus-visible) {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}

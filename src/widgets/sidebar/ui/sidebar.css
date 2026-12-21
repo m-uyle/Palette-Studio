@@ -1,0 +1,559 @@
+/* Floating Bento Control Rail */
+.control-rail {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, auto) minmax(12rem, 1fr);
+  gap: var(--space-3);
+  inline-size: var(--rail-width);
+  block-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+  overflow: clip;
+  background: transparent;
+  border-radius: 0;
+}
+
+.rail-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-block-size: 0;
+  padding: var(--pad-md);
+  overflow: clip;
+  background: var(--surface-primary);
+}
+
+.rail-card-standalone {
+  border-radius: var(--radius-lg);
+}
+
+.rail-card-controls {
+  gap: var(--pad-md);
+}
+
+.rail-card-tabs {
+  flex-shrink: 0;
+}
+
+.rail-card-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-block-size: 0;
+  padding-inline-end: var(--pad-xs);
+  overflow: clip auto;
+  overscroll-behavior: contain;
+}
+
+.rail-card-history .rail-card-body:has(#rail-pane-saved.is-active) {
+  overflow: clip;
+}
+
+.rail-card-controls .rail-card-body {
+  flex: 0 1 auto;
+}
+
+.rail-tab-pane {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rail-tab-pane.is-active {
+  display: flex;
+}
+
+#rail-pane-saved.is-active {
+  flex: 1 1 0;
+  gap: var(--pad-md);
+  min-block-size: 0;
+}
+
+.rail-controls-section {
+  display: block;
+}
+
+.rail-controls-section:last-child {
+  padding-block-end: 0;
+  transition: padding-block-end var(--dur-base) var(--ease-standard);
+}
+
+.rail-controls-section:last-child:not([open]) {
+  padding-block-end: var(--space-2);
+}
+
+.rail-card-controls .rail-card-body,
+.rail-card-footer,
+.rail-controls-section + .rail-controls-section {
+  padding: var(--pad-md) var(--pad-md) 0;
+  margin-inline: calc(var(--pad-md) * -1);
+  border-block-start: 1px solid var(--divider-subtle);
+}
+
+.rail-card-footer {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.rail-gen-cta-row,
+.saved-header-row,
+.control-rail .rail-group {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-2);
+  align-items: center;
+  inline-size: 100%;
+}
+
+.rail-gen-top-row {
+  flex-shrink: 0;
+}
+
+.rail-generate-btn {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  block-size: var(--control-h-md);
+  padding-inline: var(--pad-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-pill);
+}
+
+.rail-harmony-btn,
+.rail-reset-btn,
+.rail-clear-history-btn,
+.rail-undo-capsule .action-btn-icon {
+  flex-shrink: 0;
+  inline-size: var(--control-h-md);
+  block-size: var(--control-h-md);
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+.rail-harmony-btn .ui-icon {
+  fill: currentcolor;
+  stroke: currentcolor;
+  transition: var(--tr-transform);
+}
+
+.rail-harmony-btn:hover:not(:disabled) .ui-icon {
+  fill: url("#sparkle-hover-grad");
+  stroke: url("#sparkle-hover-grad");
+}
+
+.rail-reset-btn,
+.rail-clear-history-btn {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.rail-reset-btn:hover:not(:disabled),
+.rail-clear-history-btn:hover:not(:disabled) {
+  color: var(--color-danger-active);
+  background: color-mix(in oklab, var(--color-danger) 22%, transparent);
+}
+
+.rail-view-slot {
+  min-inline-size: 0;
+}
+
+/* View & Vision Inspector Dropdown */
+.view-inspector-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.view-inspector-trigger {
+  gap: var(--space-2);
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: var(--control-h-md);
+  padding-inline: var(--pad-md);
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  background: var(--surface-tertiary);
+  border-radius: var(--radius-pill);
+}
+
+.view-inspector-trigger:hover:not(:disabled),
+.view-inspector-dropdown.is-open .view-inspector-trigger {
+  color: var(--text-main);
+  background: var(--hover-state);
+}
+
+.view-inspector-trigger:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.view-inspector-trigger.is-filtering {
+  font-weight: var(--font-semibold);
+  color: var(--text-main);
+}
+
+.view-inspector-prefix {
+  flex-shrink: 0;
+  line-height: var(--lh-none);
+  color: var(--text-muted);
+}
+
+.view-inspector-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: var(--lh-none);
+  white-space: nowrap;
+}
+
+.view-inspector-chevron {
+  flex-shrink: 0;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  margin-inline-start: auto;
+  stroke: var(--text-secondary);
+}
+
+.view-inspector-dropdown.is-open .view-inspector-chevron {
+  stroke: var(--text-main);
+  transform: rotate(180deg);
+}
+
+.view-inspector-menu {
+  max-block-size: none;
+  user-select: none;
+}
+
+@supports (position-area: block-end) {
+  .view-inspector-menu {
+    inline-size: anchor-size(inline);
+    min-inline-size: anchor-size(inline);
+    position-area: block-end span-inline-end;
+  }
+}
+
+.view-inspector-section,
+.view-inspector-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.view-inspector-section-label {
+  padding: var(--pad-xs) var(--pad-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+}
+
+.view-inspector-divider {
+  block-size: 1px;
+  margin: var(--space-1) calc(var(--pad-xs) * -1);
+  background: var(--divider-subtle);
+  border: 0;
+}
+
+.rail-history-footer {
+  justify-content: space-between;
+}
+
+.rail-footer-group {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.rail-undo-capsule {
+  block-size: var(--control-h-md);
+}
+
+/* Collapsible Control Sections */
+.rail-controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad-md);
+}
+
+.rail-controls-section-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  border-radius: var(--radius-sm);
+}
+
+.rail-controls-section-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rail-controls-section-summary:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.rail-controls-section-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-tight);
+  color: var(--text-main);
+}
+
+.rail-toggle-arrow {
+  flex-shrink: 0;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  stroke: var(--text-muted);
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-90deg);
+}
+
+.rail-controls-section
+  > .rail-controls-section-summary:hover
+  .rail-toggle-arrow {
+  stroke: var(--text-main);
+}
+
+.rail-controls-section[open]
+  > .rail-controls-section-summary
+  .rail-toggle-arrow {
+  transform: rotate(0deg);
+}
+
+.rail-controls-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad-md);
+  padding-block-start: var(--pad-md);
+}
+
+/* Theme Switcher & System Help Popovers inside Control Rail */
+.rail-help-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rail-help-btn {
+  inline-size: var(--control-h-md);
+  block-size: var(--control-h-md);
+  padding: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+  background: transparent;
+  border-radius: var(--radius-pill);
+}
+
+.rail-help-btn:hover:not(:disabled),
+.rail-help-anchor.is-open .rail-help-btn {
+  color: var(--text-main);
+  background: var(--hover-state);
+}
+
+.rail-help-panel {
+  inline-size: 16.5rem;
+  max-inline-size: calc(100vw - var(--space-4));
+  padding: var(--pad-md) var(--pad-lg);
+}
+
+@supports (position-area: block-end) {
+  .rail-help-panel[popover] {
+    position-area: block-end span-inline-start;
+  }
+}
+
+.rail-help-title {
+  margin-block-end: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-main);
+}
+
+.rail-help-text {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+.rail-theme-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  inline-size: 100%;
+  block-size: var(--control-h-md);
+  padding: 0;
+  contain: layout style;
+  overflow: clip;
+  background: var(--surface-tertiary);
+  border-radius: var(--radius-pill);
+  isolation: isolate;
+}
+
+.rail-theme-switch::before {
+  position: absolute;
+  inset-block: 0;
+  z-index: 0;
+  inline-size: calc(50% + var(--control-h-md) / 2);
+  pointer-events: none;
+  content: "";
+  background: var(--hover-state);
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transition: var(--tr-color);
+}
+
+.rail-theme-switch:has(#theme-btn-light.is-active)::before {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
+
+.rail-theme-switch:has(#theme-btn-dark.is-active)::before {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+}
+
+.rail-theme-switch:has(
+  .theme-switch-btn:hover:not(.is-active, :disabled)
+)::before {
+  opacity: 1;
+}
+
+.rail-theme-switch::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  inline-size: 50%;
+  pointer-events: none;
+  content: "";
+  background: var(--active-state);
+  border-radius: var(--radius-pill);
+  transform: translateX(0);
+  transition: var(--tr-pill);
+  will-change: transform;
+}
+
+.rail-theme-switch:has(#theme-btn-dark.is-active)::after {
+  transform: translateX(100%);
+}
+
+.rail-theme-switch .theme-switch-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding-inline: var(--pad-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-regular);
+  color: var(--text-secondary);
+  background: transparent;
+  border-radius: var(--radius-pill);
+}
+
+.rail-theme-switch .theme-switch-btn:hover:not(.is-active, :disabled) {
+  color: var(--text-main);
+  background: transparent;
+}
+
+.rail-theme-switch .theme-switch-btn.is-active {
+  z-index: 2;
+  font-weight: var(--font-semibold);
+  color: var(--text-main);
+  background: transparent;
+}
+
+/* Control Rows, Help & Lock Buttons */
+.control-rail .rail-group.has-lock {
+  display: grid;
+  grid-template-columns: var(--control-h-md) minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.control-rail .rail-group.has-help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--control-h-md);
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.control-rail .rail-group .dropdown-menu-container,
+.control-rail .rail-group .slide-switcher,
+.control-rail .rail-group .rail-theme-switch,
+.control-rail .rail-group .rail-view-slot,
+.control-rail .rail-group .view-inspector-dropdown {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.control-rail .dropdown-trigger,
+.control-rail .rail-group .slide-switcher,
+.control-rail .rail-group .rail-theme-switch {
+  block-size: var(--control-h-md);
+}
+
+.control-rail .rail-group .slide-switcher .slide-option {
+  block-size: 100%;
+}
+
+.param-lock svg {
+  stroke: currentcolor;
+}
+
+.control-rail .rail-lock-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-h-md);
+  block-size: var(--control-h-md);
+  padding: 0;
+  color: var(--text-muted);
+  pointer-events: auto;
+  cursor: pointer;
+  background: var(--surface-secondary);
+  border-radius: var(--radius-pill);
+  opacity: 0.55;
+}
+
+.control-rail .rail-lock-btn:hover,
+.control-rail .rail-lock-btn:focus-visible,
+.control-rail .rail-lock-btn.is-locked {
+  color: var(--text-main);
+  opacity: 1;
+}
+
+.control-rail .rail-lock-btn:hover {
+  background: var(--hover-state);
+}
+
+.control-rail .rail-lock-btn.is-locked {
+  background: var(--active-state);
+}
+
+.harmony-auto-prefix {
+  color: var(--text-muted);
+}

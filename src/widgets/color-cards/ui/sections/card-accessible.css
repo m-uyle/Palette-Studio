@@ -1,0 +1,26 @@
+/* Color Card Accessible Tokens Section (shared pill styles in color-cards.css) */
+.card-accessible {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.accessible-token {
+  gap: var(--space-1);
+  padding-block: 0;
+  padding-inline: var(--pad-xs);
+  overflow: clip;
+  color: var(--accessible-token-fg, inherit);
+  background: var(--accessible-token-bg, transparent);
+}
+
+.accessible-token:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.accessible-token-level {
+  font-weight: var(--font-semibold);
+}

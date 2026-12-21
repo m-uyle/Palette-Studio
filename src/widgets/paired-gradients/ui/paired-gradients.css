@@ -1,0 +1,249 @@
+.brand-gradients-stage,
+.stage-gradients-groups {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+
+.brand-gradients-stage {
+  flex: 1 1 0;
+  gap: var(--space-3);
+  min-block-size: 0;
+  overflow: clip;
+}
+
+.gradients-space-switcher {
+  flex-shrink: 0;
+}
+
+.gradients-space-switcher,
+.gradients-space-switcher .slide-option {
+  border-radius: var(--radius-pill);
+}
+
+.stage-gradients-groups {
+  flex: 1 1 0;
+  gap: var(--space-8);
+  min-block-size: 0;
+  padding-inline-end: var(--pad-xs);
+  overflow: clip auto;
+  overscroll-behavior: contain;
+}
+
+/* Color Group Section */
+.gradient-color-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Group Header (<summary>) */
+.gradient-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  padding: var(--pad-xs) var(--pad-md);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.gradient-group-header::-webkit-details-marker {
+  display: none;
+}
+
+.gradient-group-header:hover {
+  background: var(--hover-state);
+}
+
+.gradient-group-header:active {
+  background: var(--active-state);
+}
+
+.gradient-group-header:hover
+  :is(.gradient-group-title, .gradient-group-toggle-btn) {
+  color: var(--text-main);
+}
+
+.gradient-group-header:focus-visible,
+.gradient-target-anchor:focus-visible,
+.gradient-action-btn:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.gradient-group-header-lead {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.gradient-group-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-none);
+  color: var(--text-main);
+}
+
+/* Collapse / Expand Toggle Button */
+.gradient-group-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-h-xs);
+  block-size: var(--control-h-xs);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.gradient-group-toggle-btn svg {
+  flex-shrink: 0;
+  transition: var(--tr-transform);
+}
+
+:where(.gradient-color-group:not([open])) .gradient-group-toggle-btn svg {
+  transform: rotate(-90deg);
+}
+
+/* Paired Gradients Semantic Hierarchy Row/Grid Layout */
+.gradient-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  inline-size: 100%;
+}
+
+.gradient-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gradient-group-items > .gradient-item {
+  flex: 1 1 calc((100% - var(--space-4) * 2) / 3);
+  min-inline-size: min(100%, 16rem);
+}
+
+.gradient-group-items[data-layout="2x2"] > .gradient-item {
+  flex: 1 1 calc((100% - var(--space-4)) / 2);
+}
+
+.gradient-group-items[data-layout="lead-1"] > .gradient-item:first-child {
+  flex: 0 0 100%;
+}
+
+.gradient-group-items[data-layout="lead-2"] > .gradient-item:nth-child(-n + 2) {
+  flex: 0 0 calc((100% - var(--space-4)) / 2);
+}
+
+@container stage-hero (inline-size <= 38rem) {
+  .gradient-group-items > .gradient-item,
+  .gradient-group-items[data-layout="2x2"] > .gradient-item,
+  .gradient-group-items[data-layout="lead-2"]
+    > .gradient-item:nth-child(-n + 2) {
+    flex-basis: 100%;
+  }
+}
+
+.gradient-capsule {
+  inline-size: 100%;
+  block-size: var(--control-h-md);
+  overflow: clip;
+  cursor: default;
+  user-select: none;
+  background-repeat: no-repeat;
+  border-radius: var(--radius-pill);
+}
+
+.gradient-group-dot,
+.gradient-target-dot {
+  flex-shrink: 0;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  background: var(--dot-bg);
+  border-radius: var(--radius-pill);
+}
+
+.gradient-item-footer {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--pad-xs);
+}
+
+.gradient-target-anchor {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: var(--control-h-xs);
+  padding-block: 0;
+  padding-inline: var(--pad-md);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-none);
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.gradient-target-anchor span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gradient-target-anchor:hover {
+  background: var(--hover-state);
+}
+
+.gradient-target-anchor:active {
+  background: var(--active-state);
+  transform: scale(var(--scale-press));
+}
+
+.gradient-item-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.gradient-action-btn {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  block-size: var(--control-h-xs);
+  padding-block: 0;
+  padding-inline: var(--pad-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-none);
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface-secondary);
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.gradient-action-btn:hover:not(:disabled) {
+  background: var(--hover-state);
+}
+
+.gradient-action-btn:active:not(:disabled) {
+  background: var(--active-state);
+  transform: scale(var(--scale-press));
+}

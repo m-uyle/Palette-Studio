@@ -1,0 +1,303 @@
+/* Fluid Adaptive Flex Grid of Color Cards */
+.palette-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: stretch;
+  min-inline-size: 0;
+  margin-block-end: var(--space-2);
+}
+
+.detail-card {
+  position: relative;
+  z-index: var(--z-base);
+  display: flex;
+  flex: 1 1 13.75rem;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-self: stretch;
+  min-inline-size: 13.75rem;
+  padding: var(--pad-md);
+  contain: style;
+  container: detail-card / inline-size;
+  background: var(--surface-primary);
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
+.stage-cards-panel .detail-card {
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow: clip auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-2);
+}
+
+.card-analysis-title {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-regular);
+  color: var(--text-secondary);
+}
+
+/* Split workspace views show only the single active inspector card expanded */
+.studio-stage-grid .detail-card:not(.is-active-inspector) {
+  display: none;
+}
+
+.studio-stage-grid .palette-details {
+  margin-block-end: 0;
+}
+
+.studio-stage-grid .detail-card.is-active-inspector {
+  flex: 1 1 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+/* Shared segmented pill strip for color card sections (tonal & accessible) */
+:is(.shades-breakdown, .card-accessible) {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--card-strip-h);
+  overflow: clip;
+  border-radius: var(--radius-pill);
+}
+
+:is(.shade-segment, .accessible-token) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  block-size: 100%;
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  user-select: none;
+  border: 0;
+  border-radius: 0;
+}
+
+:is(.shade-segment, .accessible-token):focus-visible {
+  z-index: var(--z-raised);
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: calc(var(--ring-width) * -1);
+}
+
+.studio-stage-grid .detail-card.is-semantic-inspector .param-lock {
+  display: none;
+}
+
+.swatch-picker-wrap {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--control-h-md);
+  color: var(--swatch-wrap-fg, inherit);
+  border-radius: var(--radius-pill);
+}
+
+.detail-dot {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  cursor: default;
+  background: var(--detail-dot-bg, transparent);
+  border: 0;
+  border-radius: inherit;
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.detail-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.detail-title-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--control-h-sm);
+}
+
+.duplicate-warning {
+  display: none;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duplicate-warning.is-visible {
+  display: inline-flex;
+}
+
+.swatch-picker-wrap .duplicate-warning {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc((var(--control-h-md) - var(--control-h-xs)) / 2);
+  z-index: var(--z-raised);
+  max-inline-size: calc(100% - (var(--control-h-md) - var(--control-h-xs)));
+  pointer-events: none;
+  background: var(--color-duplicate-bg);
+  backdrop-filter: blur(6px);
+  transform: translateY(-50%);
+}
+
+.role-field-group {
+  display: inline-flex;
+  flex: 1 1 0;
+  gap: var(--space-1);
+  align-items: center;
+  min-inline-size: 0;
+  padding-block: var(--space-half);
+  padding-inline: var(--pad-xs);
+  margin-inline-start: calc(var(--pad-xs) * -1);
+  border-radius: var(--radius-sm);
+}
+
+.role-field-group:is(:hover, :focus-within):not(
+  :has(.color-role-input:read-only)
+) {
+  background: var(--surface-secondary);
+}
+
+.color-role-input {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-semibold);
+  color: var(--text-main);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.color-role-input:focus-visible {
+  outline: 0;
+}
+
+.role-edit-btn {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+  padding: 0;
+  color: var(--text-muted);
+  pointer-events: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+}
+
+.role-field-group:is(:hover, :focus-within):not(
+    :has(.color-role-input:read-only)
+  )
+  .role-edit-btn {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.role-edit-btn:hover {
+  color: var(--text-main);
+}
+
+.hex-field-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-half);
+  align-items: center;
+  justify-content: flex-end;
+  padding-block: var(--space-half);
+  padding-inline: var(--pad-xs);
+  margin-inline: auto calc(var(--pad-xs) * -1);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.hex-field-group:is(:hover, :focus-within) {
+  background: var(--surface-secondary);
+}
+
+.swatch-hex-input {
+  inline-size: 4.5rem;
+  padding-block: 0.0625rem;
+  padding-inline: 0;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  text-align: end;
+  text-transform: uppercase;
+  cursor: text;
+  background: transparent;
+  border: 0;
+}
+
+.hex-field-group:is(:hover, :focus-within) .swatch-hex-input {
+  color: var(--text-main);
+}
+
+.swatch-hex-input:user-invalid {
+  color: var(--color-danger);
+  outline: 1px solid var(--color-danger);
+  border-radius: var(--radius-pill);
+}
+
+.swatch-copy-btn {
+  display: grid;
+  place-items: center;
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+  padding: 0;
+  color: var(--text-muted);
+  pointer-events: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+}
+
+.hex-field-group:is(:hover, :focus-within) .swatch-copy-btn {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.swatch-copy-btn:hover {
+  color: var(--text-main);
+}
+
+/* Card Section Headers */
+.card-analysis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Card Analysis Sections */
+.card-analysis-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (width <= 1180px) {
+  .stage-cards-panel .detail-card {
+    flex: 0 0 auto;
+    block-size: auto;
+    overflow: visible;
+  }
+}

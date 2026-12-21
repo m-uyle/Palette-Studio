@@ -1,0 +1,37 @@
+.confirm-dialog-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  inline-size: min(92vw, 24rem);
+  padding: var(--space-6);
+  background: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.confirm-dialog-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.confirm-dialog-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-tight);
+  color: var(--text-main);
+  text-wrap: balance;
+}
+
+.confirm-dialog-message {
+  font-size: var(--font-size-sm);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}

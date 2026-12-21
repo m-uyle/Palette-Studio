@@ -1,0 +1,15 @@
+.live-preview-stage {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 0;
+}
+
+.live-preview-wip {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+  user-select: none;
+}

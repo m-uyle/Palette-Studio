@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Pill Polar Slider Primitive (Padded Track + Morphing Center Stroke -> Fill)
+   ========================================================================== */
+
+.polar-slider {
+  --polar-stroke-half: 1.5px;
+  --polar-focus-ring: 2px solid var(--ring);
+  --polar-fill-hover: color-mix(
+    in oklab,
+    var(--active-state) 84%,
+    var(--text-main) 16%
+  );
+  --polar-nudge-hover: color-mix(in oklab, var(--text-main) 10%, transparent);
+  --polar-nudge-active: color-mix(in oklab, var(--text-main) 16%, transparent);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  block-size: var(--control-h-md);
+  padding: 0;
+  overflow: clip;
+  user-select: none;
+  background: var(--surface-tertiary);
+  border-radius: var(--radius-pill);
+}
+
+.polar-slider-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--active-state);
+  clip-path: inset(0 var(--polar-clip-r, 50%) 0 var(--polar-clip-l, 50%));
+}
+
+.polar-slider[data-polar-state="negative"] .polar-slider-fill {
+  clip-path: inset(
+    0 var(--polar-clip-r, 50%) 0 var(--polar-clip-l, 50%) round
+      var(--radius-pill) 0 0 var(--radius-pill)
+  );
+}
+
+.polar-slider[data-polar-state="positive"] .polar-slider-fill {
+  clip-path: inset(
+    0 var(--polar-clip-r, 50%) 0 var(--polar-clip-l, 50%) round 0
+      var(--radius-pill) var(--radius-pill) 0
+  );
+}
+
+.polar-slider[data-polar-state="center"] .polar-slider-fill {
+  opacity: 0;
+  clip-path: inset(
+    var(--space-1) calc(50% - var(--polar-stroke-half)) var(--space-1)
+      calc(50% - var(--polar-stroke-half)) round var(--radius-pill)
+  );
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.polar-slider:hover:not(:has(.polar-slider-input:disabled)) {
+  background: var(--hover-state);
+}
+
+.polar-slider:hover:not(:has(.polar-slider-input:disabled)) .polar-slider-fill,
+.polar-slider:active:not(:has(.polar-slider-input:disabled))
+  .polar-slider-fill {
+  will-change: clip-path;
+}
+
+.polar-slider:hover:not(:has(.polar-slider-input:disabled)) .polar-slider-fill {
+  background: var(--polar-fill-hover);
+}
+
+.polar-slider:has(.polar-slider-input:focus-visible) {
+  outline: var(--polar-focus-ring);
+  outline-offset: 2px;
+}
+
+.polar-slider:has(.polar-slider-input:disabled) {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.polar-slider-input {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-focus);
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+}
+
+.polar-slider-input:disabled {
+  cursor: not-allowed;
+}
+
+.polar-slider-track {
+  position: relative;
+  z-index: var(--z-raised);
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  contain: strict;
+  overflow: clip;
+  pointer-events: none;
+  border-radius: var(--radius-pill);
+}
+
+.polar-slider-poles {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-active);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  inline-size: 100%;
+  padding-inline: var(--pad-xs);
+  pointer-events: none;
+}
+
+.polar-slider-poles .polar-slider-pole:first-child {
+  justify-self: start;
+}
+
+.polar-slider-poles .polar-slider-pole:last-child {
+  justify-self: end;
+}
+
+.polar-slider-val {
+  justify-self: center;
+  padding-inline: var(--pad-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-none);
+  color: var(--text-main);
+  pointer-events: auto;
+  cursor: col-resize;
+  border-radius: var(--radius-sm);
+}
+
+.polar-slider-val:hover {
+  background: var(--hover-state);
+}
+
+.polar-slider-val:active {
+  background: var(--active-state);
+}
+
+.polar-slider-val:focus-visible {
+  outline: var(--polar-focus-ring);
+  outline-offset: 1px;
+}
+
+.polar-slider[data-polar-state="center"] .polar-slider-val {
+  font-weight: var(--font-regular);
+  color: var(--text-muted);
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.polar-slider:has(.polar-slider-input:disabled) .polar-slider-val {
+  pointer-events: none;
+}
+
+.polar-slider[data-polar-state="center"]:hover:not(
+    :has(.polar-slider-input:disabled)
+  )
+  .polar-slider-val {
+  opacity: 0;
+}
+
+.polar-slider[data-polar-state="center"]:hover:not(
+    :has(.polar-slider-input:disabled)
+  )
+  .polar-slider-fill {
+  opacity: 1;
+}
+
+.polar-slider-pole {
+  display: inline-flex;
+  gap: var(--space-half);
+  align-items: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-none);
+  color: var(--text-secondary);
+}
+
+.polar-slider-nudge {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--space-5);
+  block-size: var(--space-5);
+  padding: 0;
+  color: var(--text-muted);
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.polar-slider-nudge svg {
+  flex-shrink: 0;
+}
+
+.polar-slider-nudge:hover:not(:disabled) {
+  color: var(--text-main);
+  background: var(--polar-nudge-hover);
+}
+
+.polar-slider-nudge:active:not(:disabled) {
+  background: var(--polar-nudge-active);
+}
+
+.polar-slider-nudge:focus-visible {
+  outline: var(--polar-focus-ring);
+  outline-offset: 1px;
+}
+
+.polar-slider-nudge:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}

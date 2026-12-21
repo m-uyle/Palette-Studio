@@ -1,0 +1,47 @@
+/* Composable CVD & monochrome filters scoped to .app-shell so position: fixed overlays remain intact */
+body.monochrome-on .app-shell {
+  --mono-filter: grayscale(100%);
+}
+
+body[data-cvd="protanopia"] .app-shell {
+  --cvd-filter: url("#cvd-protanopia");
+}
+
+body[data-cvd="deuteranopia"] .app-shell {
+  --cvd-filter: url("#cvd-deuteranopia");
+}
+
+body[data-cvd="tritanopia"] .app-shell {
+  --cvd-filter: url("#cvd-tritanopia");
+}
+
+body:is(.monochrome-on, [data-cvd]:not([data-cvd="normal"])) .app-shell {
+  filter: var(--cvd-filter,) var(--mono-filter,);
+}
+
+/* Soft print halftone overlay across swatch surfaces when Print Proof is toggled */
+body.print-proof-on .print-proof-surface::before {
+  --print-dot-base: oklch(0% 0 0deg);
+
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  pointer-events: none;
+  content: "";
+  background-image:
+    radial-gradient(
+      color-mix(in oklab, var(--print-dot-base) 12%, transparent) 0.75px,
+      transparent 0.75px
+    ),
+    radial-gradient(
+      color-mix(in oklab, var(--print-dot-base) 8%, transparent) 0.5px,
+      transparent 0.5px
+    );
+  background-position:
+    0 0,
+    1.5px 1.5px;
+  background-size: var(--space-1) var(--space-1);
+  border-radius: inherit;
+  mix-blend-mode: multiply;
+  opacity: var(--opacity-disabled);
+}

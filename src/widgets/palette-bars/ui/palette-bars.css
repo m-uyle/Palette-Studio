@@ -1,0 +1,199 @@
+.palette-bars-row {
+  --bars-row-height: 3.75rem;
+  --radius-outer: calc(var(--radius-lg) - var(--pad-md));
+
+  display: flex;
+  gap: var(--pad-md);
+  align-items: stretch;
+  inline-size: 100%;
+}
+
+.palette-bars {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 0;
+  block-size: var(--bars-row-height);
+  margin-block-end: 0;
+  contain: layout style;
+  overflow: clip;
+  user-select: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-outer);
+  isolation: isolate;
+}
+
+.palette-bars::after {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.palette-bars-row .palette-bars {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.palette-bars-semantic {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(4, 1fr);
+  inline-size: var(--bars-row-height);
+  block-size: var(--bars-row-height);
+  overflow: clip;
+  border-radius: var(--radius-outer);
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.palette-bars-semantic-cell {
+  position: relative;
+  padding: 0;
+  color: var(--cell-fg);
+  cursor: pointer;
+  background-color: var(--cell-bg);
+  border: 0;
+  border-radius: 0;
+}
+
+.palette-bars-semantic-cell:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.palette-bars-semantic-cell:active:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.palette-bars-semantic-cell:focus-visible {
+  z-index: var(--z-card);
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.palette-bars-semantic-cell.is-active {
+  z-index: var(--z-raised);
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+.palette-bars-semantic-cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.palette-bars-tier {
+  position: relative;
+  display: flex;
+  gap: 0;
+  inline-size: 100%;
+  min-block-size: 0;
+  overflow: clip;
+}
+
+.palette-bars-tier1 {
+  flex: 1 1 0;
+}
+
+.palette-bars.has-tier2 .palette-bars-tier1 {
+  flex: 3 1 0;
+}
+
+.palette-bars-tier2 {
+  flex: 2 1 0;
+}
+
+/* Individual Bar Segment */
+.palette-bar {
+  position: relative;
+  display: flex;
+  flex: var(--bar-flex, 1);
+  flex-direction: column;
+  gap: var(--space-1);
+  justify-content: flex-end;
+  min-inline-size: var(--space-8);
+  block-size: 100%;
+  padding: var(--pad-md);
+  container-type: size;
+  overflow: clip;
+  font: inherit;
+  color: var(--bar-fg);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--bar-bg);
+  border: 0;
+  border-radius: 0;
+  transition:
+    flex-grow var(--dur-base) var(--ease-snappy),
+    min-inline-size var(--dur-base) var(--ease-snappy),
+    padding-inline var(--dur-base) var(--ease-snappy);
+
+  @starting-style {
+    flex-grow: 0.001;
+    min-inline-size: 0;
+    padding-inline: 0;
+  }
+}
+
+/* Seal Chromium fractional-flex subpixel anti-aliasing seams between adjacent bars */
+.palette-bar + .palette-bar {
+  box-shadow: -1px 0 0 0 var(--bar-bg);
+}
+
+.palette-bar:focus-visible {
+  z-index: var(--z-card);
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.palette-bar:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Tier 2 compact layout */
+.palette-bar.palette-bar-tier2 {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--pad-xs) var(--pad-md);
+}
+
+/* Swatch Lock Icon */
+.palette-bar-lock {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: clamp(0.25rem, 18cqmin, var(--pad-md));
+  inline-size: clamp(0.875rem, 72cqmin, 3rem);
+  block-size: clamp(0.875rem, 72cqmin, 3rem);
+  color: var(--bar-lock-fg, color-mix(in oklab, var(--bar-bg) 55%, black));
+  opacity: 0.9;
+  stroke-width: 1.75;
+  transform: translateY(-50%);
+}
+
+@container studio-main (inline-size <= 46rem) {
+  .palette-bar {
+    min-inline-size: var(--control-h-md);
+    padding: var(--pad-xs) var(--pad-md);
+  }
+}
+
+.palette-bars-add-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-h-md);
+  block-size: var(--bars-row-height, 3.75rem);
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+.palette-bars-add-btn svg {
+  inline-size: var(--space-5);
+  block-size: var(--space-5);
+}

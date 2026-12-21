@@ -1,0 +1,46 @@
+/* Tablets & Compact Screens (<= 900px): full vertical document flow */
+@media (width <= 900px) {
+  html,
+  body {
+    block-size: auto;
+    min-block-size: 100svh;
+    overflow: clip auto;
+  }
+
+  .app-shell {
+    block-size: auto;
+    min-block-size: 100svh;
+    padding-block: var(--pad-md);
+    padding-inline: var(--pad-md);
+    overflow: clip auto;
+  }
+}
+
+/* Phones & Narrow Viewports (<= 520px) */
+@media (width <= 520px) {
+  .app-shell {
+    padding-block: var(--pad-xs);
+    padding-inline: var(--pad-md);
+  }
+}
+
+/* Large FHD / 1440p at 125% OS scaling (>= 1920px) — 18px root */
+@media (width >= 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+/* 2K QHD Native Displays (>= 2400px, e.g. 2560x1440 @ 100%) — 20px root (exact 5px quarter-rem grid) */
+@media (width >= 2400px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+/* 4K UHD Native Displays (>= 3200px, e.g. 3840x2160 @ 100%) — 24px root (exact 6px quarter-rem grid) */
+@media (width >= 3200px) {
+  html {
+    font-size: 150%;
+  }
+}

@@ -1,0 +1,37 @@
+/**
+ * Allo Font Configuration
+ * Adjust variable axes and OpenType features here.
+ *
+ * Axes:
+ * - ROND (Roundness): 0 (Sharp) .. 50 (Friendly, default) .. 100 (Round)
+ * - opsz (Optical size): auto (follows font-size, 9–32) or none
+ * - wght (Weight): 100..900 (controlled via --font-regular/semibold)
+ *
+ * OpenType features (add to --allo-features as needed):
+ * - "ss01" 1  Single-story a
+ * - "ss02" 1  Disambiguation (serifed I, tailed l, footed 1, slashed 0)
+ * - "ss03" 1  Open figures (4, 6, 9)
+ * - "cv01" 1  Footed 1 | "cv02" 1 Slashed 0 | "cv03" 1 Tailed l | "cv04" 1 Serifed I | "cv05" 1 Dotted 0
+ * - "tnum" 1  Tabular figures
+ * - "frac" 1  Fractions (1/2 -> ½)
+ * - "case" 1  Raised punctuation beside capitals
+ * - "liga" 1  Shared crossbar ligatures (tt, ff, tf, ft)
+ * - "clig" 1  Typed arrows (->, =>, <->) [on by default]
+ * - "calt" 1  Raised brackets/signs beside capitals & figures [on by default]
+ */
+
+:root {
+  --allo-roundness: 100;
+  --allo-optical-size: auto;
+  --allo-features: "calt" 1, "clig" 1, "case" 1, "liga" 1, "cv01" 1, "cv02" 1;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-variation-settings: "ROND" var(--allo-roundness);
+  font-optical-sizing: var(--allo-optical-size);
+  font-feature-settings: var(--allo-features);
+}

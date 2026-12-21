@@ -1,0 +1,142 @@
+/* Color Card Metrics Section */
+.detail-data {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.data-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-inline-size: 0;
+  padding-block: var(--space-half);
+  padding-inline: var(--pad-xs);
+  margin-inline: calc(var(--pad-xs) * -1);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.data-row:hover {
+  background: var(--surface-secondary);
+}
+
+.data-key {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-1);
+  align-items: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-regular);
+  color: var(--text-secondary);
+}
+
+.data-val {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-regular);
+  color: var(--text-main);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.data-value-group {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+  min-inline-size: 0;
+}
+
+.row-cmyk,
+.row-pantone {
+  cursor: pointer;
+}
+
+.row-cmyk:focus-visible,
+.row-pantone:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+.row-pantone {
+  position: relative;
+}
+
+.spot-catalog-dropdown {
+  flex-shrink: 0;
+}
+
+.spot-catalog-trigger {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-tight);
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.spot-catalog-trigger:hover {
+  color: var(--text-main);
+}
+
+.spot-catalog-trigger:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-width);
+}
+
+.spot-catalog-menu {
+  min-inline-size: 8.5rem;
+}
+
+.pantone-code {
+  font-weight: var(--font-regular);
+  white-space: nowrap;
+}
+
+.metric-inline-status {
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  line-height: var(--lh-none);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: default;
+  background: transparent;
+  border: 0;
+}
+
+.metric-inline-status[data-tone="warning"] {
+  color: var(--color-warning);
+}
+
+.metric-inline-status[data-tone="critical"] {
+  color: var(--color-danger);
+}
+
+.metric-inline-status:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+.metric-inline-status:not([aria-disabled="true"]):hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.metric-inline-status:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+  border-radius: var(--radius-xs);
+}

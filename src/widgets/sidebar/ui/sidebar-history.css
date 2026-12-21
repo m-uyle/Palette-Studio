@@ -1,0 +1,301 @@
+/* History List & Saved Palettes Library */
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--pad-xs);
+  overflow: visible;
+}
+
+.history-palette-item,
+.saved-palette-preview {
+  display: flex;
+  inline-size: 100%;
+  block-size: var(--space-4);
+  padding: 0;
+  overflow: clip;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.history-palette-item {
+  position: relative;
+  gap: 0;
+}
+
+.history-palette-item::after {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.history-palette-item:hover {
+  filter: brightness(1.04);
+}
+
+.history-color-segment {
+  display: block;
+  flex: var(--seg-flex, 1);
+  block-size: 100%;
+  background-color: var(--seg-bg, transparent);
+}
+
+.history-color-segment + .history-color-segment {
+  box-shadow: -1px 0 0 0 var(--seg-bg, transparent);
+}
+
+.history-empty-state {
+  grid-column: 1 / -1;
+  padding: var(--pad-md);
+  color: var(--text-muted);
+}
+
+/* Saved Palettes Library Section */
+.saved-input-capsule {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+  block-size: var(--control-h-md);
+  padding-block: 0;
+  padding-inline: var(--pad-md) var(--pad-xs);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.saved-input-capsule:hover {
+  background: var(--hover-state);
+}
+
+.saved-input-capsule:focus-within {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+  border-color: var(--color-brand);
+}
+
+.saved-name-input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--text-main);
+  background: transparent;
+  border: 0;
+}
+
+.saved-name-input:focus-visible {
+  outline: none;
+}
+
+.saved-name-input::placeholder {
+  color: var(--text-muted);
+}
+
+.saved-add-btn,
+.saved-footer-icon-btn,
+.saved-palette-btn {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.saved-add-btn {
+  inline-size: var(--control-h-sm);
+  block-size: var(--control-h-sm);
+}
+
+.saved-add-btn:hover {
+  color: var(--text-main);
+}
+
+.saved-footer-actions {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.saved-footer-icon-btn {
+  inline-size: var(--control-h-md);
+  block-size: var(--control-h-md);
+  background: var(--surface-secondary);
+}
+
+.saved-footer-icon-btn:hover {
+  color: var(--text-main);
+  background: var(--hover-state);
+}
+
+.saved-footer-icon-btn:active {
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+.saved-palettes-list {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-block-size: 0;
+  padding: 0;
+  overflow: clip auto;
+}
+
+.saved-palettes-empty {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pad-md);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.saved-palette-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--pad-xs);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: calc(var(--radius-sm) + var(--pad-xs));
+}
+
+.saved-palette-card:hover {
+  background: var(--hover-state);
+}
+
+.saved-palette-row-top {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.saved-palette-info {
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  align-items: baseline;
+  min-inline-size: 0;
+}
+
+.saved-palette-title,
+.saved-palette-title-input {
+  padding-block: 1px;
+  padding-inline: var(--space-half);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-main);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.saved-palette-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.saved-palette-title:hover {
+  text-decoration: underline;
+}
+
+.saved-palette-title-input {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.saved-palette-tools {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  opacity: 0;
+}
+
+.saved-palette-card:is(:hover, :focus-within) .saved-palette-tools {
+  opacity: 1;
+}
+
+.saved-palette-btn {
+  inline-size: var(--control-h-xs);
+  block-size: var(--control-h-xs);
+  font-size: var(--font-size-xs);
+}
+
+.saved-palette-btn:hover {
+  color: var(--text-main);
+  background: var(--surface-primary);
+}
+
+.saved-palette-btn:active {
+  color: var(--text-main);
+  background: var(--active-state);
+}
+
+.saved-palette-btn.delete {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.saved-palette-btn.delete:hover:not(:disabled) {
+  color: var(--color-danger-active);
+  background: color-mix(in oklab, var(--color-danger) 22%, transparent);
+}
+
+.saved-palette-preview {
+  box-shadow: var(--swatch-edge-ring);
+}
+
+.saved-palette-preview:hover {
+  transform: scaleY(1.08);
+}
+
+.saved-palette-preview:active {
+  transform: scaleY(0.96);
+}
+
+.saved-swatch-item {
+  flex: 1;
+  block-size: 100%;
+  background-color: var(--swatch-bg, transparent);
+}
+
+:is(
+  .history-palette-item,
+  .saved-add-btn,
+  .saved-footer-icon-btn,
+  .saved-palette-title,
+  .saved-palette-title-input,
+  .saved-palette-btn,
+  .saved-palette-preview
+):focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+/* Scroll-fade top/bottom size override for History/Saved lists (base mask in scroll-fade.css) */
+:is(.rail-card-history .rail-card-body, .saved-palettes-list) {
+  --scroll-fade-top-size: calc(var(--space-6) + var(--space-1));
+  --scroll-fade-bottom-size: calc(var(--space-6) + var(--space-1));
+}

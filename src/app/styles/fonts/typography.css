@@ -1,0 +1,22 @@
+/**
+ * Typography Tokens — Font Family, Weights, Size Scale & Line Heights
+ */
+
+:root {
+  --font-family: allo, system-ui, sans-serif;
+  --font-regular: 500;
+  --font-semibold: 700;
+  --font-size-xs: round(nearest, 0.75rem, 1px); /* 12px */
+  --font-size-sm: round(nearest, 0.8125rem, 1px); /* 13px */
+  --font-size-md: round(nearest, 1rem, 1px); /* 16px */
+  --font-size-brand: round(nearest, 1.6rem, 1px); /* 26px — project title */
+  --lh-none: 1;
+  --lh-tight: 1.2;
+  --lh-body: 1.45;
+}
+
+/* Dark Mode Optical Weight Compensation */
+[data-theme="dark"] {
+  --font-regular: 375;
+  --font-semibold: 575;
+}

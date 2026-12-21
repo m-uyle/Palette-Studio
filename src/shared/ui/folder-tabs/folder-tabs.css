@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Shared UI Primitive: Browser-Style Folder Tabs
+   Concave radial fillets on inner edges, straight join on outer edges
+   controlled via `data-active-edge` (`only` | `start` | `end` | `middle`).
+   Used across Center Stage and Left Sidebar History card.
+   ========================================================================== */
+
+.folder-tabs-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.folder-tabs-bar {
+  position: relative;
+  z-index: var(--z-hover);
+  flex-shrink: 0;
+  inline-size: 100%;
+  container: folder-tabs-bar / inline-size;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.folder-tabs {
+  --tab-r: var(--radius-lg);
+  --tab-aa: 0.5px;
+  --hover-extend: var(--pad-md);
+  --tab-fillet-start-pos: top left;
+  --tab-fillet-end-pos: top right;
+
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  inline-size: 100%;
+  block-size: calc(var(--tab-r) * 2);
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border-radius: 0;
+}
+
+.folder-tabs-pill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-base);
+  inline-size: var(--pill-w, 0px);
+  pointer-events: none;
+  background: var(--surface-primary);
+  border-start-start-radius: var(--tab-r);
+  border-start-end-radius: var(--tab-r);
+  box-shadow: 0 1px 0 var(--surface-primary);
+  transform: translateX(var(--pill-x, 0px));
+  will-change: transform, inline-size;
+}
+
+.folder-tabs[data-pill-ready="true"] .folder-tabs-pill {
+  transition: var(--tr-pill);
+}
+
+.folder-tabs-pill::before,
+.folder-tabs-pill::after {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: var(--tab-r);
+  block-size: var(--tab-r);
+  pointer-events: none;
+  content: "";
+}
+
+.folder-tabs-pill::before {
+  inset-inline-start: calc(var(--tab-r) * -1);
+  background: radial-gradient(
+    circle at var(--tab-fillet-start-pos),
+    transparent calc(var(--tab-r) - var(--tab-aa)),
+    var(--surface-primary) var(--tab-r)
+  );
+  opacity: var(--fillet-start-opacity, 1);
+}
+
+.folder-tabs-pill::after {
+  inset-inline-end: calc(var(--tab-r) * -1);
+  background: radial-gradient(
+    circle at var(--tab-fillet-end-pos),
+    transparent calc(var(--tab-r) - var(--tab-aa)),
+    var(--surface-primary) var(--tab-r)
+  );
+  opacity: var(--fillet-end-opacity, 1);
+}
+
+.folder-tabs:dir(rtl) {
+  --tab-fillet-start-pos: top right;
+  --tab-fillet-end-pos: top left;
+}
+
+.folder-tabs .slide-option {
+  position: relative;
+  flex: 1 1 0;
+  gap: var(--space-1);
+  block-size: 100%;
+  padding-inline: var(--pad-md);
+  color: var(--text-secondary);
+  background: transparent;
+  border-start-start-radius: var(--tab-r);
+  border-start-end-radius: var(--tab-r);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  isolation: isolate;
+}
+
+.folder-tabs .slide-option:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: calc(var(--space-1) * -1);
+}
+
+.folder-tabs .slide-option:hover:not(.is-selected, :disabled),
+.folder-tabs .slide-option:active:not(.is-selected, :disabled) {
+  color: var(--text-main);
+  background: transparent;
+}
+
+.folder-tabs .slide-option:hover:not(.is-selected, :disabled)::before,
+.folder-tabs .slide-option:active:not(.is-selected, :disabled)::before {
+  position: absolute;
+  inset-block: var(--pad-md);
+  inset-inline: var(--pad-md);
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background: var(--hover-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.folder-tabs .slide-option.is-selected,
+.folder-tabs .slide-option.is-selected:is(:hover, :active) {
+  z-index: var(--z-hover);
+  font-weight: var(--font-semibold);
+  color: var(--text-main);
+  background: var(--surface-primary);
+  /* Seals fractional-DPR hairline seam between tab and panel without shifting layout */
+  box-shadow: 0 1px 0 var(--surface-primary);
+}
+
+.folder-tabs:has(.folder-tabs-pill) .slide-option.is-selected,
+.folder-tabs:has(.folder-tabs-pill)
+  .slide-option.is-selected:is(:hover, :active) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.folder-tabs:not(:has(.folder-tabs-pill)) .slide-option.is-selected::before,
+.folder-tabs:not(:has(.folder-tabs-pill)) .slide-option.is-selected::after {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: var(--tab-r);
+  block-size: var(--tab-r);
+  pointer-events: none;
+  content: "";
+}
+
+.folder-tabs:not(:has(.folder-tabs-pill)) .slide-option.is-selected::before {
+  inset-inline-start: calc(var(--tab-r) * -1);
+  background: radial-gradient(
+    circle at var(--tab-fillet-start-pos),
+    transparent calc(var(--tab-r) - var(--tab-aa)),
+    var(--surface-primary) var(--tab-r)
+  );
+}
+
+.folder-tabs:not(:has(.folder-tabs-pill)) .slide-option.is-selected::after {
+  inset-inline-end: calc(var(--tab-r) * -1);
+  background: radial-gradient(
+    circle at var(--tab-fillet-end-pos),
+    transparent calc(var(--tab-r) - var(--tab-aa)),
+    var(--surface-primary) var(--tab-r)
+  );
+}
+
+.folder-tabs-shell[data-active-edge="start"]:not(:has(.folder-tabs-pill))
+  .folder-tabs-pill::before,
+.folder-tabs-shell[data-active-edge="end"]:not(:has(.folder-tabs-pill))
+  .folder-tabs-pill::after,
+.folder-tabs-shell[data-active-edge="only"]:not(:has(.folder-tabs-pill))
+  .folder-tabs-pill::before,
+.folder-tabs-shell[data-active-edge="only"]:not(:has(.folder-tabs-pill))
+  .folder-tabs-pill::after {
+  opacity: 0;
+}
+
+.folder-tabs-shell[data-active-edge="start"]
+  .folder-tabs:not(:has(.folder-tabs-pill))
+  .slide-option.is-selected::before,
+.folder-tabs-shell[data-active-edge="end"]
+  .folder-tabs:not(:has(.folder-tabs-pill))
+  .slide-option.is-selected::after,
+.folder-tabs-shell[data-active-edge="only"]
+  .folder-tabs:not(:has(.folder-tabs-pill))
+  .slide-option.is-selected::before,
+.folder-tabs-shell[data-active-edge="only"]
+  .folder-tabs:not(:has(.folder-tabs-pill))
+  .slide-option.is-selected::after {
+  display: none;
+}
+
+.folder-tabs-panel {
+  flex: 1 1 0;
+  min-block-size: 0;
+  background: var(--surface-primary);
+  border-radius: var(--radius-lg);
+  border-start-start-radius: var(--panel-r-start, var(--radius-lg));
+  border-start-end-radius: var(--panel-r-end, var(--radius-lg));
+}
+
+.folder-tabs-shell[data-active-edge="start"]:not(:has(.folder-tabs-pill))
+  .folder-tabs-panel {
+  border-start-start-radius: 0;
+}
+
+.folder-tabs-shell[data-active-edge="end"]:not(:has(.folder-tabs-pill))
+  .folder-tabs-panel {
+  border-start-end-radius: 0;
+}
+
+.folder-tabs-shell[data-active-edge="only"]:not(:has(.folder-tabs-pill))
+  .folder-tabs-panel {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+@container folder-tabs-bar (width <= 36rem) {
+  .folder-tabs {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .folder-tabs .slide-option {
+    flex: 1 0 auto;
+  }
+}

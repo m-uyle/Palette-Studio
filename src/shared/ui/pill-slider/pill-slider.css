@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Unipolar Pill Fill Slider Primitive (Left-to-Right Fill + Value Readout)
+   ========================================================================== */
+
+.pill-slider-row {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, auto) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.pill-slider-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pill-slider {
+  --pill-slider-focus-ring: 2px solid var(--ring);
+  --pill-slider-fill-hover: color-mix(
+    in oklab,
+    var(--active-state) 84%,
+    var(--text-main) 16%
+  );
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  block-size: var(--control-h-md);
+  overflow: clip;
+  user-select: none;
+  background: var(--surface-tertiary);
+  border-radius: var(--radius-pill);
+}
+
+.pill-slider:hover:not(:has(.pill-slider-input:disabled)) {
+  background: var(--hover-state);
+}
+
+.pill-slider:has(.pill-slider-input:focus-visible) {
+  outline: var(--pill-slider-focus-ring);
+  outline-offset: 2px;
+}
+
+.pill-slider:has(.pill-slider-input:disabled) {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.pill-slider-input {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-focus);
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+}
+
+.pill-slider-input:disabled {
+  cursor: not-allowed;
+}
+
+.pill-slider-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--active-state);
+  clip-path: inset(
+    0 calc(100% - var(--slider-pct, 50%)) 0 0 round var(--radius-pill)
+  );
+}
+
+.pill-slider:hover:not(:has(.pill-slider-input:disabled)) .pill-slider-fill {
+  background: var(--pill-slider-fill-hover);
+}
+
+.pill-slider-val {
+  position: relative;
+  z-index: var(--z-active);
+  padding-inline-end: var(--pad-md);
+  margin-inline-start: auto;
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-none);
+  color: var(--text-main);
+  pointer-events: none;
+}
